@@ -420,6 +420,21 @@
             const card = document.createElement("div");
             card.className = "device-card";
             card.dataset.device = key;
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute(
+              "aria-label",
+              `${label} telemetry status. Select to view scene details and architecture.`,
+            );
+            card.addEventListener("click", () => {
+              showDialog($("#scene-dialog"));
+            });
+            card.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                showDialog($("#scene-dialog"));
+              }
+            });
             const top = document.createElement("div");
             top.className = "device-card-top";
             top.innerHTML = svgIcon(icon);
@@ -723,12 +738,22 @@
             const copy = document.createElement("p");
             const strong = document.createElement("b");
             strong.textContent = title;
-            copy.append(strong, document.createTextNode(text));
+            copy.append(strong, document.createTextNode(": " + text));
             row.append(copy);
             container.append(row);
           });
           stage.dataset.room = roomKey;
           stage.dataset.scene = sceneKey;
+          const dlgMoment = $("#dialog-scene-moment");
+          if (dlgMoment) dlgMoment.textContent = $("#scene-moment").textContent;
+          const dlgTitle = $("#dialog-scene-title");
+          if (dlgTitle) dlgTitle.textContent = $("#scene-title").textContent;
+          const dlgDesc = $("#dialog-scene-description");
+          if (dlgDesc) dlgDesc.textContent = $("#scene-description").textContent;
+          const dlgBenefit = $("#dialog-scene-benefit");
+          if (dlgBenefit) dlgBenefit.textContent = $("#scene-benefit").textContent;
+          const dlgPoints = $("#dialog-scene-story-points");
+          if (dlgPoints) dlgPoints.innerHTML = container.innerHTML;
           $(".smart-room-svg", stage).setAttribute(
             "aria-label",
             `${rooms[roomKey].name} illustration, ${scene.name.toLowerCase()} scene. Device statuses are shown below the illustration.`,
@@ -954,6 +979,19 @@
             showDialog($("#privacy-dialog")),
           ),
         );
+        const openSceneModalBtn = $("#open-scene-modal");
+        const sceneDialog = $("#scene-dialog");
+        if (openSceneModalBtn && sceneDialog) {
+          openSceneModalBtn.addEventListener("click", () => {
+            showDialog(sceneDialog);
+          });
+        }
+        const sceneDialogCta = $("#scene-dialog-cta");
+        if (sceneDialogCta && sceneDialog) {
+          sceneDialogCta.addEventListener("click", () => {
+            sceneDialog.close();
+          });
+        }
 
         const services = {
           design: {
