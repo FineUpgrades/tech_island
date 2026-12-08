@@ -47,6 +47,9 @@ a {
   width: min(1260px, calc(100% - 64px));
   margin: auto;
 }
+.wrap h1 em {
+  color: #617656;
+}
 .catalog-hero {
   background: linear-gradient(112deg, #f7f8f2 4%, #f0f4ea 64%, #e4eee1 100%);
   padding: 42px 0 36px;
@@ -555,7 +558,9 @@ a {
   color: #6aab85;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 .back-top:hover {
   color: #c8e6d4;
@@ -698,7 +703,10 @@ dialog::backdrop {
   font-weight: 500;
   padding: 10px 18px;
   border-radius: 4px;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -998,7 +1006,6 @@ dialog::backdrop {
     gap: 8px;
   }
 }
-
 
 .modal-links .modal-btn-accent {
   background: var(--lime);

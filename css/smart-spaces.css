@@ -74,6 +74,9 @@ textarea {
   margin: 20px 0 20px;
   color: var(--white);
 }
+.catalog-hero h1 em {
+  color: #d3dfb7;
+}
 
 .catalog-hero p {
   font-size: 17px;

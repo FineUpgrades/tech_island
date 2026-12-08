@@ -40,6 +40,9 @@ textarea {
   width: min(1260px, calc(100% - 64px));
   margin: auto;
 }
+.wrap h1 em {
+  color: #d3dfb7;
+}
 .catalog-hero {
   background: linear-gradient(135deg, #0d2e27 0%, #173f34 100%);
   padding: 42px 0 36px;
