@@ -1,6 +1,7 @@
 /* Techisland Smarthome — Shared Header, Navigation & Footer Components */
 @import "./tokens.css";
 @import "./lead-modal.css";
+@import "./hex-nav.css";
 
 html {
   scroll-padding-top: 110px;

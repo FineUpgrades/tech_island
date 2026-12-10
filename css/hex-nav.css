@@ -1,0 +1,499 @@
+/* Techisland — Floating Concentric Hexagon Navigation (Test Bubble) */
+
+.ti-hex-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 950;
+  font-family: var(--font-primary, "Inter", system-ui, -apple-system, sans-serif);
+  pointer-events: none;
+}
+
+.ti-hex-root * {
+  box-sizing: border-box;
+}
+
+/* Floating bottom-right trigger bubble */
+.ti-hex-trigger {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 18px 0 12px;
+  border: 1px solid rgba(212, 229, 174, 0.38);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #173b32 0%, #102b24 100%);
+  color: #f8f8f2;
+  box-shadow:
+    0 14px 34px rgba(16, 43, 36, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  cursor: pointer;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.ti-hex-trigger:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 229, 174, 0.78);
+  box-shadow:
+    0 18px 40px rgba(16, 43, 36, 0.44),
+    0 0 18px rgba(212, 229, 174, 0.2);
+}
+
+.ti-hex-trigger:focus-visible {
+  outline: 3px solid #d4e5ae;
+  outline-offset: 4px;
+}
+
+.ti-hex-trigger-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(212, 229, 174, 0.12);
+  border: 1px solid rgba(212, 229, 174, 0.28);
+  flex-shrink: 0;
+}
+
+.ti-hex-trigger-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.ti-hex-trigger-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.ti-hex-trigger-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4e5ae;
+}
+
+.ti-hex-trigger-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+/* Pulse indicator on closed bubble */
+.ti-hex-trigger::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 229, 174, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  animation: tiHexTriggerPulse 3.2s ease-out infinite;
+}
+
+.ti-hex-root.is-open .ti-hex-trigger {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+/* Expandable Hex Navigator Panel */
+.ti-hex-panel {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(430px, calc(100vw - 24px));
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(53, 106, 72, 0.28) 0%, rgba(16, 43, 36, 0.98) 72%),
+    #102b24;
+  border: 1px solid rgba(212, 229, 174, 0.28);
+  box-shadow:
+    0 28px 70px rgba(10, 26, 22, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  color: #f8f8f2;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(16px);
+}
+
+.ti-hex-root.is-open .ti-hex-panel {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Panel Header */
+.ti-hex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px 10px;
+  border-bottom: 1px solid rgba(212, 229, 174, 0.14);
+}
+
+.ti-hex-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ti-hex-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4e5ae;
+}
+
+.ti-hex-current {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(248, 248, 242, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ti-hex-current strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ti-hex-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 229, 174, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8f8f2;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.ti-hex-close:hover {
+  background: rgba(212, 229, 174, 0.16);
+  border-color: rgba(212, 229, 174, 0.6);
+  transform: rotate(90deg);
+}
+
+.ti-hex-close:focus-visible {
+  outline: 2px solid #d4e5ae;
+  outline-offset: 2px;
+}
+
+/* SVG Stage */
+.ti-hex-stage {
+  position: relative;
+  padding: 6px 10px 4px;
+}
+
+.ti-hex-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Base mesh lines */
+.ti-hex-wire {
+  stroke: rgba(212, 229, 174, 0.24);
+  stroke-width: 1.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ti-hex-wire-outer {
+  stroke: rgba(212, 229, 174, 0.32);
+}
+
+/* Hover preview route */
+.ti-hex-preview-path {
+  fill: none;
+  stroke: rgba(212, 229, 174, 0.52);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 5;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.ti-hex-preview-path.is-visible {
+  opacity: 1;
+}
+
+/* Active traveling light trail */
+.ti-hex-travel-path {
+  fill: none;
+  stroke: url(#tiHexTrailGrad);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.ti-hex-travel-path.is-animating {
+  opacity: 1;
+}
+
+/* Orb */
+.ti-hex-orb {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ti-hex-orb.is-animating {
+  opacity: 1;
+}
+
+/* Intersection Nodes */
+.ti-hex-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.ti-hex-node-hit {
+  fill: transparent;
+}
+
+.ti-hex-node-halo {
+  fill: rgba(212, 229, 174, 0.14);
+  stroke: rgba(212, 229, 174, 0.45);
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.22s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ti-hex-node-dot {
+  fill: #173b32;
+  stroke: #d4e5ae;
+  stroke-width: 1.75;
+  transition:
+    fill 0.18s ease,
+    stroke 0.18s ease,
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ti-hex-node--center .ti-hex-node-dot {
+  fill: #356a48;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.ti-hex-node-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  fill: rgba(248, 248, 242, 0.78);
+  transition: fill 0.18s ease;
+  pointer-events: none;
+}
+
+.ti-hex-node--inner .ti-hex-node-label {
+  font-size: 8.6px;
+  fill: rgba(212, 229, 174, 0.88);
+}
+
+.ti-hex-node--center .ti-hex-node-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: #ffffff;
+}
+
+/* Hover / Focus / Active / Passed States */
+.ti-hex-node:hover .ti-hex-node-halo,
+.ti-hex-node:focus-visible .ti-hex-node-halo,
+.ti-hex-node.is-active .ti-hex-node-halo {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.ti-hex-node:hover .ti-hex-node-dot,
+.ti-hex-node:focus-visible .ti-hex-node-dot {
+  fill: #d4e5ae;
+  stroke: #ffffff;
+  transform: scale(1.26);
+}
+
+.ti-hex-node:hover .ti-hex-node-label,
+.ti-hex-node:focus-visible .ti-hex-node-label {
+  fill: #ffffff;
+}
+
+.ti-hex-node.is-active .ti-hex-node-dot {
+  fill: #d4e5ae;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+}
+
+.ti-hex-node.is-active .ti-hex-node-label {
+  fill: #d4e5ae;
+  font-weight: 700;
+}
+
+.ti-hex-node.is-target .ti-hex-node-dot {
+  fill: #ffffff;
+  stroke: #d4e5ae;
+  transform: scale(1.32);
+}
+
+.ti-hex-node.is-passed .ti-hex-node-dot {
+  fill: #d4e5ae;
+  stroke: #ffffff;
+}
+
+/* Expanding ripple on passed/arrived nodes */
+.ti-hex-ripple {
+  fill: none;
+  stroke: #d4e5ae;
+  stroke-width: 1.8;
+  pointer-events: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ti-hex-ripple.is-firing {
+  animation: tiHexNodeRipple 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Footer status bar inside panel */
+.ti-hex-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px 13px;
+  border-top: 1px solid rgba(212, 229, 174, 0.14);
+  background: rgba(11, 31, 26, 0.55);
+}
+
+.ti-hex-route-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ti-hex-route-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ti-hex-route-path {
+  font-size: 10.5px;
+  color: rgba(212, 229, 174, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ti-hex-ring-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(212, 229, 174, 0.12);
+  border: 1px solid rgba(212, 229, 174, 0.25);
+  color: #d4e5ae;
+  flex-shrink: 0;
+}
+
+@keyframes tiHexTriggerPulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes tiHexNodeRipple {
+  0% {
+    opacity: 0.95;
+    transform: scale(1);
+    stroke-width: 2.2;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.8);
+    stroke-width: 0.5;
+  }
+}
+
+@media (max-width: 520px) {
+  .ti-hex-root {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ti-hex-trigger {
+    height: 48px;
+    padding: 0 14px 0 9px;
+    gap: 8px;
+  }
+
+  .ti-hex-panel {
+    width: calc(100vw - 24px);
+    border-radius: 14px;
+  }
+
+  .ti-hex-node-label {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ti-hex-trigger::after {
+    animation: none;
+  }
+
+  .ti-hex-trigger,
+  .ti-hex-panel,
+  .ti-hex-node-dot,
+  .ti-hex-node-halo,
+  .ti-hex-close {
+    transition: none;
+  }
+}
