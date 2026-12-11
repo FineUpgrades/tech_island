@@ -32,6 +32,9 @@ textarea {
 .wrap h1 em {
   color: var(--lime);
 }
+.wrap h1 em {
+  color: #c2d4a1;
+}
 .catalog-hero {
   background: linear-gradient(135deg, var(--deep) 0%, var(--forest) 100%);
   padding: 42px 0 36px;
@@ -490,7 +493,6 @@ footer {
   background: #0a2922;
   color: #dce8df;
   padding: 32px 0;
-  margin-top: 40px;
   font-size: 13px;
 }
 
