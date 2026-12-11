@@ -32,7 +32,7 @@ $('s61-midnight').addEventListener('click',()=>arm('12:00 AM automatic arming'))
 $('s61-manual').addEventListener('click',()=>armed?disarm():arm('LifeSmart App / Voice / Keyfob'));
 $('s61-door').addEventListener('click',()=>toggleEntry('Door'));
 $('s61-window').addEventListener('click',()=>toggleEntry('Window'));
-for(const [id,kind] of [['door-leaf','Door'],['window-leaf','Window']]){const el=$(id);if(el){el.style.cursor='pointer';el.addEventListener('click',()=>toggleEntry(kind));}}
+for(const [id,kind] of [['door-leaf','Door'],['window-leaf','Window']]){const el=$(id);if(el){el.style.cursor='pointer';el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Toggle '+kind.toLowerCase()+' state');el.addEventListener('click',()=>toggleEntry(kind));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleEntry(kind);}});}}
 render();
 })();
 

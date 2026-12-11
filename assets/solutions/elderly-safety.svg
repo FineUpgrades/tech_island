@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid slice"
+              viewBox="0 0 860 625"
+              role="img"
+              aria-label="Elegant elderly bedroom with upholstered bed, bedside panic button labeled Try Me, window, bathroom doorway and room controls"
+            >
+              <defs>
+                <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#f5f3ed" />
+                  <stop offset="1" stop-color="#d9dfd5" />
+                </linearGradient>
+                <linearGradient id="floorG" x1="0" y1="0" x2=".4" y2="1">
+                  <stop stop-color="#d6c9b5" />
+                  <stop offset="1" stop-color="#ab9982" />
+                </linearGradient>
+                <linearGradient id="linenG" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#fffdf7" />
+                  <stop offset="1" stop-color="#d9dfd5" />
+                </linearGradient>
+                <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#d5e9e4" />
+                  <stop offset="1" stop-color="#8eaaa3" />
+                </linearGradient>
+                <filter id="shadowG">
+                  <feGaussianBlur stdDeviation="13" />
+                </filter>
+              </defs>
+              <rect width="860" height="625" fill="url(#wallG)" />
+              <path d="M0 0L112 60V395L0 478Z" fill="#e0e1d7" />
+              <path d="M0 468L860 404V625H0Z" fill="url(#floorG)" />
+              <path d="M0 469L860 403" stroke="#f8f6ee" stroke-width="13" />
+              <path
+                d="M0 484L860 421"
+                stroke="#9f907d"
+                stroke-width="2"
+                opacity=".4"
+              />
+              <!-- architectural window -->
+              <rect
+                x="112"
+                y="103"
+                width="228"
+                height="256"
+                rx="4"
+                fill="#fafbf6"
+                stroke="#aab7ad"
+                stroke-width="12"
+              />
+              <rect
+                x="123"
+                y="114"
+                width="206"
+                height="234"
+                fill="url(#glassG)"
+              />
+              <path d="M226 115V348" stroke="#e8efea" stroke-width="8" />
+              <path d="M123 230H329" stroke="#e8efea" stroke-width="6" />
+              <path
+                d="M126 331L187 250L234 299L291 214L328 264"
+                fill="none"
+                stroke="#7e9e8a"
+                stroke-width="14"
+                opacity=".5"
+              />
+              <g id="curtains">
+                <path d="M112 101H171L161 362H112Z" fill="#c5c5b5" />
+                <path d="M284 101H342V361H292Z" fill="#c5c5b5" />
+                <path
+                  d="M131 105V350M148 105V352M302 105V352M320 105V352"
+                  stroke="#9ea99b"
+                  stroke-width="2"
+                  opacity=".5"
+                />
+              </g>
+              <!-- wall molding and artwork -->
+              <rect
+                x="400"
+                y="78"
+                width="164"
+                height="102"
+                rx="3"
+                fill="#f8f7f0"
+                stroke="#b3b9aa"
+                stroke-width="9"
+              />
+              <path
+                d="M420 145Q456 105 492 130T544 106"
+                fill="none"
+                stroke="#819c8b"
+                stroke-width="9"
+              />
+              <path d="M424 155L537 155" stroke="#c8d2c4" stroke-width="3" />
+              <!-- bathroom doorway -->
+              <rect
+                x="701"
+                y="112"
+                width="130"
+                height="315"
+                rx="6"
+                fill="#eef3ec"
+                stroke="#a4b6aa"
+                stroke-width="12"
+              />
+              <rect x="713" y="123" width="106" height="293" fill="#d4e7e2" />
+              <path
+                d="M714 280H819"
+                stroke="#f6f9f2"
+                stroke-width="8"
+                opacity=".8"
+              />
+              <path
+                d="M764 133V413"
+                stroke="#f6f9f2"
+                stroke-width="7"
+                opacity=".6"
+              />
+              <circle
+                cx="776"
+                cy="294"
+                r="29"
+                fill="#f8faf5"
+                stroke="#87a89b"
+                stroke-width="6"
+              />
+              <circle id="presence" cx="776" cy="294" r="16" fill="#73a88c" />
+              <text
+                x="715"
+                y="451"
+                fill="#365847"
+                font-size="17"
+                font-weight="600"
+              >
+                BATHROOM
+              </text>
+              <!-- area rug -->
+              <ellipse
+                cx="440"
+                cy="558"
+                rx="308"
+                ry="54"
+                fill="#7e776b"
+                opacity=".16"
+                filter="url(#shadowG)"
+              />
+              <path
+                d="M147 506L657 464L744 594L210 625Z"
+                fill="#e7e2d4"
+                opacity=".76"
+              />
+              <!-- upholstered platform bed, proper perspective -->
+              <path
+                d="M274 287Q274 261 302 261H560Q589 261 589 288V402H274Z"
+                fill="#9caa9f"
+              />
+              <path d="M288 275H574V400H288Z" fill="#bbc6ba" />
+              <path d="M302 311L560 305L623 477L263 500Z" fill="#677f70" />
+              <path d="M314 316L554 313L598 458L280 476Z" fill="url(#linenG)" />
+              <path d="M317 320L411 315L429 368L308 376Z" fill="#fbfaf5" />
+              <path d="M450 316L550 314L574 365L452 370Z" fill="#fbfaf5" />
+              <path
+                d="M307 390Q434 412 572 380L597 457L282 476Z"
+                fill="#e6e9e0"
+              />
+              <path d="M287 480L600 459L616 488L273 515Z" fill="#758b7b" />
+              <path
+                d="M280 510V534M608 488V518"
+                stroke="#52695b"
+                stroke-width="12"
+              />
+              <!-- bedside cabinet with lamp -->
+              <path d="M600 363L695 352L713 476L603 486Z" fill="#9c8b76" />
+              <path d="M596 358L690 348L709 367L605 378Z" fill="#c0af96" />
+              <path
+                d="M610 400L694 391M613 441L700 433"
+                stroke="#806f5e"
+                stroke-width="3"
+              />
+              <path d="M629 346L644 298L661 298L678 348Z" fill="#f4edda" />
+              <rect x="648" y="347" width="9" height="10" fill="#9b8e78" />
+              <!-- prominent tactile bedside panic -->
+              <rect
+                x="616"
+                y="378"
+                width="65"
+                height="50"
+                rx="12"
+                fill="#f8f9f5"
+                stroke="#a8b8a9"
+                stroke-width="4"
+              />
+              <circle
+                id="panic-svg-button"
+                cx="649"
+                cy="403"
+                r="17"
+                fill="#cb5148"
+                aria-label="Try me: press or release bedside panic button"
+                style="cursor: pointer"
+              />
+              <circle
+                id="panic-pulse"
+                cx="649"
+                cy="403"
+                r="26"
+                fill="none"
+                stroke="#e34b42"
+                stroke-width="6"
+                opacity="0"
+              />
+              <!-- callout, not covering the button -->
+              <g id="try-me-label" pointer-events="none">
+                <rect
+                  x="571"
+                  y="301"
+                  width="120"
+                  height="40"
+                  rx="20"
+                  fill="#173b32"
+                />
+                <text
+                  x="631"
+                  y="327"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="19"
+                  font-weight="700"
+                >
+                  TRY ME ↓
+                </text>
+                <path
+                  d="M630 341L647 369"
+                  fill="none"
+                  stroke="#173b32"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </g>
+              <!-- ceiling tunable fixtures -->
+              <g id="lights">
+                <ellipse
+                  cx="380"
+                  cy="42"
+                  rx="32"
+                  ry="13"
+                  fill="#f7f2d9"
+                  stroke="#c6c9bd"
+                  stroke-width="4"
+                />
+                <ellipse
+                  cx="550"
+                  cy="42"
+                  rx="32"
+                  ry="13"
+                  fill="#f7f2d9"
+                  stroke="#c6c9bd"
+                  stroke-width="4"
+                />
+              </g>
+              <!-- scene state overlays -->
+              <g id="alarm-box" opacity="0">
+                <rect
+                  x="247"
+                  y="533"
+                  width="382"
+                  height="62"
+                  rx="12"
+                  fill="#b53f39"
+                />
+                <text
+                  x="273"
+                  y="558"
+                  font-size="21"
+                  fill="white"
+                  font-weight="700"
+                >
+                  HELP REQUESTED
+                </text>
+                <text x="273" y="582" font-size="15" fill="white">
+                  Alarm ON · App notification received
+                </text>
+              </g>
+              <g id="bath-box" opacity="0">
+                <rect
+                  x="247"
+                  y="533"
+                  width="382"
+                  height="62"
+                  rx="12"
+                  fill="#e0aa58"
+                />
+                <text
+                  x="270"
+                  y="558"
+                  font-size="21"
+                  fill="#33291d"
+                  font-weight="700"
+                >
+                  8 MINUTES ELAPSED
+                </text>
+                <text x="270" y="582" font-size="15" fill="#33291d">
+                  Caregiver check-in requested
+                </text>
+              </g>
+              <g id="remote-box" opacity="0">
+                <rect
+                  x="70"
+                  y="455"
+                  width="162"
+                  height="100"
+                  rx="14"
+                  fill="#29493a"
+                  stroke="#a3b7a5"
+                  stroke-width="4"
+                />
+                <g fill="#dcead7">
+                  <circle cx="95" cy="482" r="9" />
+                  <circle cx="133" cy="482" r="9" />
+                  <circle cx="171" cy="482" r="9" />
+                  <circle cx="209" cy="482" r="9" />
+                  <circle cx="95" cy="522" r="9" />
+                  <circle cx="133" cy="522" r="9" />
+                  <circle cx="171" cy="522" r="9" />
+                  <circle cx="209" cy="522" r="9" />
+                </g>
+              </g>
+              <g id="tv-box" opacity="0">
+                <rect
+                  x="116"
+                  y="183"
+                  width="196"
+                  height="109"
+                  rx="5"
+                  fill="#1b332a"
+                  stroke="#d3ddd4"
+                  stroke-width="6"
+                />
+                <path d="M126 277L194 215L298 279" fill="#668f86" />
+                <text x="177" y="251" font-size="21" fill="white">TV ON</text>
+              </g>
+              <g
+                id="bath-hit"
+                aria-label="Enter bathroom by clicking the door"
+                style="cursor: pointer"
+              >
+                <rect
+                  x="700"
+                  y="112"
+                  width="130"
+                  height="310"
+                  fill="transparent"
+                />
+                <rect
+                  id="door-ring"
+                  x="704"
+                  y="115"
+                  width="124"
+                  height="303"
+                  rx="7"
+                  fill="none"
+                  stroke="#22704b"
+                  stroke-width="6"
+                  stroke-dasharray="12 8"
+                  opacity="0"
+                />
+              </g>
+            </svg>

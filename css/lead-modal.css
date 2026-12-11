@@ -8,9 +8,9 @@
   background: #eaf3e8;
   border: 1px solid #d4e6d0;
   border-radius: 10px;
-  padding: 18px 22px;
-  margin: 26px auto;
-  max-width: 1180px;
+  padding: 20px 24px;
+  margin: 32px auto;
+  width: min(var(--max, 1260px), calc(100% - 64px));
   color: #214335;
 }
 
@@ -31,11 +31,11 @@
 .ti-want-btn,
 .ti-send-btn {
   border: 0;
-  border-radius: 28px;
-  background: #1b513d;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 15px;
+  border-radius: var(--radius-md, 6px);
+  background: var(--forest, #173b32);
+  color: var(--white, #ffffff);
+  font-weight: 600;
+  font-size: 14px;
   padding: 13px 24px;
   cursor: pointer;
   min-height: 46px;

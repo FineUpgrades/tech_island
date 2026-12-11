@@ -1,25 +1,6 @@
 @import "./tokens.css";
 @import "./hex-nav.css";
 /* Techisland Smarthome — design-first, human-first. No build step or remote dependencies. */
-:root {
-  --ink: #213d34;
-  --forest: #173b32;
-  --deep: #102b24;
-  --green: #356a48;
-  --lime: #d4e5ae;
-  --paper: #f8f8f2;
-  --white: #fff;
-  --muted: #65736b;
-  --line: #dfe5db;
-  --font-primary:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --serif: var(--font-primary);
-  --sans: var(--font-primary);
-  --max: 1260px;
-  --radius: 3px;
-  --shadow: 0 22px 70px rgba(17, 45, 33, 0.12);
-}
 * {
   box-sizing: border-box;
 }
@@ -137,7 +118,7 @@ em {
   scroll-margin-top: 0;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.19em;
   line-height: 1.7;
@@ -282,86 +263,7 @@ em {
   line-height: 1.75;
   color: var(--muted);
 }
-/* Navigation */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 252, 0.97);
-  border-bottom: 1px solid #e8ebe4;
-  transition: box-shadow 0.2s;
-  backdrop-filter: blur(16px);
-}
-.site-header.scrolled {
-  box-shadow: 0 5px 22px #142d2010;
-}
-.nav-shell {
-  width: min(1390px, calc(100% - 72px));
-  height: 96px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin: auto;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  flex: 0 0 auto;
-}
-.brand img {
-  width: 86px;
-  height: 70px;
-  object-fit: contain;
-}
-.brand-descriptor {
-  font-size: 8px;
-  line-height: 1.9;
-  letter-spacing: 0.19em;
-  color: #687667;
-  padding-left: 21px;
-  border-left: 1px solid #dce3d6;
-}
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 29px;
-}
-.main-nav > a {
-  font-size: 11px;
-  font-weight: 500;
-  position: relative;
-  padding: 12px 0;
-}
-.main-nav > a:after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--green);
-  transition: width 0.2s;
-}
-.main-nav > a:hover:after {
-  width: 100%;
-}
-.nav-cta {
-  min-height: 43px;
-  font-size: 11px;
-  padding: 10px 19px;
-  gap: 23px;
-}
-.menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  background: none;
-}
-.main-nav .nav-mobile-cta {
-  display: none;
-}
+/* Header & Navigation governed by header.css */
 /* Hero */
 .hero {
   position: relative;
@@ -412,12 +314,49 @@ em {
   padding-top: 56px;
   padding-bottom: 64px;
   pointer-events: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 40px;
+}
+.hero-content-main {
+  min-width: 0;
+}
+.hero-showcase-card {
+  width: clamp(210px, 21vw, 275px);
+  pointer-events: none;
+  justify-self: end;
+}
+.hero-showcase-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(211, 223, 183, 0.28);
+  background: #102a20;
+  box-shadow: 0 22px 54px rgba(7, 22, 17, 0.45);
+}
+.hero-showcase-frame img,
+.hero-showcase-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase-video {
+    display: none;
+  }
 }
 .hero-content a {
   pointer-events: auto;
 }
 .hero .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
   margin-bottom: 28px;
 }
 .hero h1 {
@@ -456,7 +395,7 @@ em {
   display: flex;
   gap: 25px;
   margin-top: 58px;
-  font-size: 9px;
+  font-size: 11px;
   color: #c9d4c5;
   letter-spacing: 0.02em;
 }
@@ -477,7 +416,7 @@ em {
   display: flex;
   gap: 16px;
   align-items: center;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 2;
   letter-spacing: 0.15em;
   color: #e1e8dd;
@@ -502,7 +441,7 @@ em {
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: #c9d5c5;
   z-index: 3;
@@ -538,7 +477,7 @@ em {
   height: auto;
 }
 .partner-end {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.85;
   letter-spacing: 0.14em;
   border-left: 1px solid var(--line);
@@ -658,7 +597,7 @@ em {
   width: 29px;
 }
 .service-card-top > span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   color: #91a087;
 }
@@ -684,7 +623,7 @@ em {
   gap: 10px;
   padding-top: 17px;
   border-top: 1px solid #e6eadf;
-  font-size: 9px;
+  font-size: 11px;
   color: #6e7b65;
   letter-spacing: 0.005em;
 }
@@ -701,7 +640,7 @@ em {
 }
 .specialty-title {
   flex-shrink: 0;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: #526d43;
   font-weight: 650;
@@ -756,7 +695,7 @@ em {
   flex-shrink: 0;
   border-top: 1px solid #8eac74;
   color: #a6bf92;
-  font-size: 9px;
+  font-size: 11px;
   padding-top: 5px;
   margin-top: 2px;
   width: 26px;
@@ -787,7 +726,7 @@ em {
   border-radius: 2px;
 }
 .technical-partner span {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.85;
   color: #b7c9af;
 }
@@ -807,13 +746,13 @@ em {
   margin-bottom: 21px;
 }
 .demo-header p {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.13em;
   color: #d5e2c7;
   margin: 0;
 }
 .demo-header > span {
-  font-size: 8px;
+  font-size: 11px;
   color: #bacab0;
   border: 1px solid #607758;
   border-radius: 20px;
@@ -831,7 +770,7 @@ em {
   margin-right: auto;
 }
 .internet-control b {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
   min-width: 64px;
   color: #d9eac2;
@@ -890,11 +829,11 @@ em {
   gap: 3px;
 }
 .cloud-node b {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
 }
 .cloud-node div span {
-  font-size: 8px;
+  font-size: 11px;
   color: #c7d6b9;
 }
 .status-dot {
@@ -918,7 +857,7 @@ em {
   height: 100%;
 }
 .cloud-link > small {
-  font-size: 7px;
+  font-size: 11px;
   position: absolute;
   left: calc(50% + 11px);
   top: 10px;
@@ -938,7 +877,7 @@ em {
   top: -7px;
   padding: 0 7px;
   background: #254b39;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.13em;
   color: #d5e3c2;
 }
@@ -961,7 +900,7 @@ em {
   color: #d0e4b1;
 }
 .flow-node > b {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 450;
   line-height: 1.7;
   color: #e9efd8;
@@ -1005,7 +944,7 @@ em {
   justify-content: center;
   gap: 6px;
   align-items: center;
-  font-size: 8px;
+  font-size: 11px;
   color: #dae8c3;
 }
 .local-badge .icon {
@@ -1013,7 +952,7 @@ em {
   height: 12px;
 }
 .local-app-note {
-  font-size: 7.5px;
+  font-size: 11px;
   color: #bdcfae;
   display: flex;
   align-items: center;
@@ -1029,7 +968,7 @@ em {
   height: 11px;
 }
 .demo-response {
-  font-size: 10px;
+  font-size: 11px;
   color: #e0e9d0;
   line-height: 1.8;
   min-height: 37px;
@@ -1037,7 +976,7 @@ em {
   margin-bottom: 9px;
 }
 .demo-caveat {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.8;
   color: #b0c1a7;
   margin: 0;
@@ -1069,7 +1008,7 @@ em {
 }
 .resilience-note p {
   color: #b4c6ae;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.9;
   margin: 0;
 }
@@ -1079,7 +1018,7 @@ em {
 }
 .technology-notes {
   margin-top: 21px;
-  font-size: 10px;
+  font-size: 11px;
   color: #c9d8c0;
 }
 .technology-notes summary {
@@ -1089,7 +1028,7 @@ em {
   padding: 13px 0;
   border-top: 1px solid #3e5f45;
   cursor: pointer;
-  font-size: 9px;
+  font-size: 11px;
   list-style: none;
 }
 .technology-notes summary .icon {
@@ -1104,7 +1043,7 @@ em {
   max-width: 1000px;
 }
 .technology-notes p {
-  font-size: 10px;
+  font-size: 11px;
   color: #b8cbb0;
   line-height: 1.9;
 }
@@ -1115,7 +1054,7 @@ em {
   border-bottom: 1px solid #70825f;
   padding-bottom: 3px;
   margin: 0 22px 12px 0;
-  font-size: 9px;
+  font-size: 11px;
   color: #d5e2c6;
 }
 .technology-notes a .icon {
@@ -1148,7 +1087,7 @@ em {
   border-radius: 3px;
 }
 .map-heading {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: #6a7b53;
   text-align: center;
@@ -1184,7 +1123,7 @@ em {
   margin-bottom: 5px;
 }
 .energy-nodes span:not(.energy-link) {
-  font-size: 7.5px;
+  font-size: 11px;
   line-height: 1.6;
   color: #6d7d59;
 }
@@ -1207,14 +1146,14 @@ em {
   align-items: center;
   gap: 6px;
   color: #667a4f;
-  font-size: 8px;
+  font-size: 11px;
 }
 .energy-options .icon {
   width: 14px;
   height: 14px;
 }
 .energy-map .small-note {
-  font-size: 8px;
+  font-size: 11px;
   color: #798669;
   line-height: 1.85;
   text-align: center;
@@ -1237,7 +1176,7 @@ em {
   padding-left: 0;
 }
 .future-principles span {
-  font-size: 7.5px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.13em;
   color: #6f8455;
@@ -1312,7 +1251,7 @@ em {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 10px;
+  font-size: 11px;
   color: #5f7450;
 }
 .process-footer > span .icon {
@@ -1419,7 +1358,7 @@ em {
   margin-top: 3px;
 }
 .contact-detail small {
-  font-size: 9px;
+  font-size: 11px;
   color: #acbea1;
 }
 .contact-detail a {
@@ -1427,7 +1366,7 @@ em {
 }
 .consultation-signoff {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 2.7;
   color: #cad7bb;
   letter-spacing: 0.08em;
@@ -1446,7 +1385,7 @@ em {
 }
 .form-heading > span {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.15em;
   color: #75865e;
   margin-bottom: 13px;
@@ -1460,7 +1399,7 @@ em {
   letter-spacing: -0.02em;
 }
 .form-heading p {
-  font-size: 10px;
+  font-size: 11px;
   color: #7b866e;
   margin-bottom: 29px;
 }
@@ -1477,7 +1416,7 @@ em {
 }
 .form-field label {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   margin-bottom: 7px;
   color: #566a47;
   font-weight: 500;
@@ -1507,7 +1446,7 @@ em {
 .form-field input::placeholder,
 .form-field textarea::placeholder {
   color: #909981;
-  font-size: 10px;
+  font-size: 11px;
   opacity: 1;
 }
 .form-field select {
@@ -1526,7 +1465,7 @@ em {
   min-width: 0;
 }
 .interests legend {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   margin-bottom: 10px;
   color: #566a47;
@@ -1553,7 +1492,7 @@ em {
   border: 1px solid #d6dfca;
   border-radius: 3px;
   background: #f5f7ed;
-  font-size: 9px;
+  font-size: 11px;
   color: #6a795a;
   transition:
     background 0.2s,
@@ -1575,7 +1514,7 @@ em {
   font-size: 11px;
 }
 .form-note {
-  font-size: 8px;
+  font-size: 11px;
   color: #7e8973;
   line-height: 1.8;
   margin-top: 13px;
@@ -1631,90 +1570,12 @@ em {
 .pre-footer-btn:hover {
   background: #173b32;
 }
-/* Footer */
-.site-footer {
-  background: #0a2922;
-  padding: 32px 0 20px;
-}
-.footer-top {
-  display: flex;
-  align-items: center;
-  gap: 45px;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #1e4a3a;
-}
-.footer-brand img {
-  width: 88px;
-  height: 72px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
-.footer-top > p {
-  font-size: 11px;
-  color: #8ab89e;
-  line-height: 1.9;
-  margin: 0;
-  padding-left: 33px;
-  border-left: 1px solid #1e4a3a;
-}
-.footer-top em {
-  font-size: 20px;
-  color: #c8e6d4;
-  letter-spacing: -0.02em;
-}
-.back-top {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 8px;
-  letter-spacing: 0.13em;
-  color: #6aab85;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-.back-top:hover {
-  color: #c8e6d4;
-  transform: translateY(-2px);
-}
-.back-top .icon {
-  height: 17px;
-  width: 17px;
-  stroke: currentColor;
-}
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  color: #7aab8e;
-  font-size: 12px;
-  padding-top: 22px;
-}
-.footer-bottom > div {
-  display: flex;
-  gap: 25px;
-}
-.footer-bottom .inline-button {
-  text-decoration: none;
-  color: inherit;
-}
-.footer-bottom a {
-  color: inherit;
-}
-.footer-bottom a:hover,
-.footer-bottom .inline-button:hover {
-  text-decoration: underline;
+/* Footer governed by header.css; match subpage footer container width */
+.site-footer .wrap {
+  width: min(var(--max, 1260px), calc(100% - 64px));
 }
 .footer-disclaimer {
-  font-size: 11px;
-  color: #4e7a62;
-  line-height: 1.9;
-  margin: 18px 0 0;
-  max-width: 1060px;
+  color: #93b5a2;
 }
 /* Dialogs */
 .site-dialog {
@@ -1774,7 +1635,7 @@ em {
   ) {
   font-size: 12px;
   line-height: 1.9;
-  color: #627650;
+  color: #3d5242;
 }
 .dialog-detail-item {
   padding: 15px 0;
@@ -1791,7 +1652,7 @@ em {
   color: #6b7c5c;
 }
 .dialog-service-note {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.85;
   color: #7a846c;
   border-left: 2px solid #a5b782;
@@ -1820,16 +1681,16 @@ em {
   margin-top: 23px;
 }
 .brief-actions .button {
-  font-size: 10px;
+  font-size: 11px;
   padding: 12px 16px;
   gap: 15px;
 }
 .brief-actions .text-link {
-  font-size: 10px;
+  font-size: 11px;
 }
 .brief-dialog .small-note {
   margin: 18px 0 0;
-  font-size: 10px;
+  font-size: 11px;
 }
 /* Tablet */
 @media (min-width: 1600px) {
@@ -1856,16 +1717,6 @@ em {
 @media (max-width: 1150px) {
   .wrap {
     width: calc(100% - 80px);
-  }
-  .nav-shell {
-    width: calc(100% - 50px);
-    gap: 18px;
-  }
-  .brand-descriptor {
-    display: none;
-  }
-  .main-nav {
-    gap: 24px;
   }
   .section {
     padding: 56px 0;
@@ -1913,7 +1764,7 @@ em {
     padding: 25px 23px 20px;
   }
   .service-bottom {
-    font-size: 8px;
+    font-size: 11px;
   }
   .hero-note {
     right: 5%;
@@ -1923,33 +1774,16 @@ em {
   }
   .scene-tabs button {
     padding: 13px 4px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .scene-states b {
-    font-size: 8px;
+    font-size: 11px;
   }
   .local-app-note {
-    font-size: 6.8px;
+    font-size: 11px;
   }
 }
 @media (max-width: 920px) {
-  .nav-shell {
-    height: 86px;
-  }
-  .brand img {
-    width: 74px;
-    height: 62px;
-  }
-  .main-nav {
-    gap: 18px;
-  }
-  .main-nav > a {
-    font-size: 10px;
-  }
-  .nav-cta {
-    font-size: 10px;
-    gap: 14px;
-  }
   .hero {
     min-height: 705px;
   }
@@ -1963,7 +1797,7 @@ em {
     font-size: 16px;
   }
   .hero-services {
-    font-size: 10px;
+    font-size: 11px;
   }
   .hero-actions {
     align-items: flex-start;
@@ -1972,7 +1806,7 @@ em {
   }
   .hero-bottom {
     margin-top: 36px;
-    font-size: 8px;
+    font-size: 11px;
     gap: 20px;
   }
   .hero-note {
@@ -2002,7 +1836,7 @@ em {
     padding-inline: 18px;
   }
   .principle p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .principle h3 {
     font-size: 12px;
@@ -2017,18 +1851,18 @@ em {
     font-size: 12px;
   }
   .service-bottom {
-    font-size: 9px;
+    font-size: 11px;
   }
   .specialty-strip {
     gap: 23px;
     align-items: flex-start;
   }
   .specialty-title {
-    font-size: 7px;
+    font-size: 11px;
     padding-top: 4px;
   }
   .specialty-strip p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .section-side-copy {
     max-width: 265px;
@@ -2052,14 +1886,14 @@ em {
     font-size: 35px;
   }
   .image-kicker {
-    font-size: 6px;
+    font-size: 11px;
     left: 22px;
   }
   .scene-tabs {
     gap: 2px;
   }
   .scene-tabs button {
-    font-size: 8px;
+    font-size: 11px;
     gap: 4px;
   }
   .scene-tabs .icon {
@@ -2070,11 +1904,11 @@ em {
     margin-bottom: 20px;
   }
   .scene-states > div {
-    font-size: 9px;
+    font-size: 11px;
     gap: 7px;
   }
   .scene-states b {
-    font-size: 7.7px;
+    font-size: 11px;
   }
   .technical-top {
     align-items: flex-start;
@@ -2096,7 +1930,7 @@ em {
     font-size: 15px;
   }
   .technical-explainer p {
-    font-size: 10.5px;
+    font-size: 11px;
   }
   .technical-partner {
     margin-left: 0;
@@ -2111,17 +1945,17 @@ em {
     gap: 10px;
   }
   .demo-header p {
-    font-size: 7px;
+    font-size: 11px;
   }
   .demo-header > span {
-    font-size: 6px;
+    font-size: 11px;
   }
   .internet-control {
     gap: 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .internet-control b {
-    font-size: 8px;
+    font-size: 11px;
     min-width: 56px;
   }
   .cloud-node {
@@ -2129,10 +1963,10 @@ em {
     width: 94%;
   }
   .cloud-node b {
-    font-size: 8px;
+    font-size: 11px;
   }
   .cloud-node div span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .local-boundary {
     padding-inline: 8px;
@@ -2143,14 +1977,14 @@ em {
     padding: 12px 5px;
   }
   .flow-node > b {
-    font-size: 8px;
+    font-size: 11px;
   }
   .flow-connection {
     width: 17px;
     flex-basis: 17px;
   }
   .local-badge {
-    font-size: 7px;
+    font-size: 11px;
   }
   .energy-layout {
     grid-template-columns: 1fr 1.1fr;
@@ -2160,10 +1994,10 @@ em {
     padding: 22px 15px;
   }
   .energy-nodes h3 {
-    font-size: 10px;
+    font-size: 11px;
   }
   .energy-nodes span:not(.energy-link) {
-    font-size: 6px;
+    font-size: 11px;
   }
   .energy-nodes > .energy-home {
     padding: 18px 6px;
@@ -2233,85 +2067,13 @@ em {
     padding: 48px 0;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     margin-bottom: 19px;
     letter-spacing: 0.15em;
   }
   h2 {
     font-size: 38px;
     line-height: 1.13;
-  }
-  .nav-shell {
-    width: calc(100% - 36px);
-    height: 80px;
-    gap: 14px;
-  }
-  .brand {
-    gap: 13px;
-  }
-  .brand img {
-    width: 65px;
-    height: 54px;
-  }
-  .brand-descriptor {
-    display: block;
-    font-size: 6px;
-    letter-spacing: 0.15em;
-    padding-left: 13px;
-  }
-  .nav-cta {
-    margin-left: auto;
-    font-size: 9px;
-    padding: 9px 11px;
-    min-height: 36px;
-    gap: 11px;
-  }
-  .nav-cta .icon {
-    height: 14px;
-    width: 14px;
-  }
-  .menu-toggle {
-    display: grid;
-    place-items: center;
-    width: 31px;
-    height: 39px;
-    padding: 0;
-  }
-  .menu-toggle .icon {
-    width: 22px;
-    height: 22px;
-  }
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 80px;
-    left: 0;
-    right: 0;
-    background: #f8faf2;
-    box-shadow: 0 16px 30px #172c2026;
-    padding: 16px 24px 25px;
-    z-index: 51;
-    gap: 0;
-    align-items: stretch;
-  }
-  .main-nav.is-open {
-    display: flex;
-    flex-direction: column;
-  }
-  .main-nav > a {
-    font-size: 13px;
-    padding: 14px 0;
-    border-bottom: 1px solid #dce5cf;
-  }
-  .main-nav > a:after {
-    display: none;
-  }
-  .main-nav .nav-mobile-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #385d34;
-    margin-top: 8px;
   }
   .hero {
     min-height: 737px;
@@ -2331,9 +2093,15 @@ em {
   .hero-content {
     padding-top: 48px;
     padding-bottom: 52px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-showcase-card {
+    width: min(260px, 72vw);
+    justify-self: start;
   }
   .hero .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     gap: 8px;
     margin-bottom: 29px;
@@ -2350,7 +2118,7 @@ em {
     margin-bottom: 19px;
   }
   .hero-services {
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.95;
     max-width: 290px;
     margin-bottom: 29px;
@@ -2365,10 +2133,10 @@ em {
     gap: 33px;
   }
   .hero-actions .text-link {
-    font-size: 10px;
+    font-size: 11px;
   }
   .hero-bottom {
-    font-size: 8px;
+    font-size: 11px;
     gap: 17px;
     flex-wrap: wrap;
     margin-top: 40px;
@@ -2382,7 +2150,7 @@ em {
   .scroll-cue {
     right: 21px;
     bottom: 23px;
-    font-size: 6px;
+    font-size: 11px;
     gap: 12px;
   }
   .partner-inner {
@@ -2391,7 +2159,7 @@ em {
     min-height: 103px;
   }
   .partner-intro {
-    font-size: 8px;
+    font-size: 11px;
     line-height: 1.85;
     max-width: 206px;
   }
@@ -2445,7 +2213,7 @@ em {
     font-size: 13px;
   }
   .principle p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .principle .icon {
     height: 24px;
@@ -2485,7 +2253,7 @@ em {
     margin-bottom: 25px;
   }
   .service-bottom {
-    font-size: 9px;
+    font-size: 11px;
     padding-top: 15px;
     gap: 6px;
   }
@@ -2495,7 +2263,7 @@ em {
   }
   .specialty-title {
     display: block;
-    font-size: 8px;
+    font-size: 11px;
     padding: 0;
     margin-bottom: 9px;
   }
@@ -2522,7 +2290,7 @@ em {
     margin-bottom: 22px;
   }
   .scene-tabs button {
-    font-size: 10px;
+    font-size: 11px;
     padding: 13px 5px;
     gap: 5px;
   }
@@ -2540,12 +2308,12 @@ em {
     font-size: 12px;
   }
   .scene-states > div {
-    font-size: 10px;
+    font-size: 11px;
     padding: 11px 0;
     gap: 10px;
   }
   .scene-states b {
-    font-size: 9px;
+    font-size: 11px;
   }
   .experience-visual {
     height: 380px;
@@ -2561,7 +2329,7 @@ em {
     font-size: 40px;
   }
   .image-kicker {
-    font-size: 7px;
+    font-size: 11px;
     left: 26px;
   }
   .technical-top {
@@ -2605,7 +2373,7 @@ em {
     width: 100px;
   }
   .technical-partner span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .system-demo {
     padding: 21px 17px;
@@ -2616,16 +2384,16 @@ em {
     margin-bottom: 21px;
   }
   .demo-header p {
-    font-size: 7px;
+    font-size: 11px;
   }
   .demo-header > span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .internet-control {
-    font-size: 10px;
+    font-size: 11px;
   }
   .internet-control b {
-    font-size: 8px;
+    font-size: 11px;
     min-width: 57px;
   }
   .cloud-node {
@@ -2634,16 +2402,16 @@ em {
     gap: 10px;
   }
   .cloud-node b {
-    font-size: 9px;
+    font-size: 11px;
   }
   .cloud-node div span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .local-boundary {
     padding: 24px 8px 15px;
   }
   .flow-node > b {
-    font-size: 8px;
+    font-size: 11px;
   }
   .flow-node > .icon {
     width: 23px;
@@ -2658,19 +2426,19 @@ em {
     flex-basis: 16px;
   }
   .local-badge {
-    font-size: 7.5px;
+    font-size: 11px;
     margin-top: 18px;
   }
   .local-app-note {
-    font-size: 6.8px;
+    font-size: 11px;
     line-height: 1.9;
   }
   .demo-response {
-    font-size: 10px;
+    font-size: 11px;
     min-height: 51px;
   }
   .demo-caveat {
-    font-size: 8px;
+    font-size: 11px;
   }
   .resilience-note {
     margin-top: 31px;
@@ -2678,16 +2446,16 @@ em {
     padding-top: 24px;
   }
   .resilience-note p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .technology-notes summary {
-    font-size: 9px;
+    font-size: 11px;
   }
   .technology-notes a {
-    font-size: 9px;
+    font-size: 11px;
   }
   .technology-notes p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .energy-layout {
     grid-template-columns: 1fr;
@@ -2707,14 +2475,14 @@ em {
     padding: 23px 16px;
   }
   .map-heading {
-    font-size: 7px;
+    font-size: 11px;
     margin-bottom: 25px;
   }
   .energy-nodes h3 {
-    font-size: 10px;
+    font-size: 11px;
   }
   .energy-nodes span:not(.energy-link) {
-    font-size: 7px;
+    font-size: 11px;
   }
   .energy-nodes > .energy-home {
     padding: 19px 7px;
@@ -2729,10 +2497,10 @@ em {
     align-items: flex-start;
   }
   .energy-options span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .energy-map .small-note {
-    font-size: 8px;
+    font-size: 11px;
     line-height: 1.9;
     text-align: left;
   }
@@ -2753,7 +2521,7 @@ em {
     padding-bottom: 0;
   }
   .future-principles span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .future-principles h3 {
     font-size: 24px;
@@ -2791,7 +2559,7 @@ em {
     margin-top: 31px;
   }
   .process-footer > span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .process-footer > .text-link {
     font-size: 11px;
@@ -2841,7 +2609,7 @@ em {
     margin-bottom: 19px;
   }
   .contact-detail small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .consultation-signoff {
     display: none;
@@ -2882,7 +2650,7 @@ em {
     gap: 8px;
   }
   .interest-options span {
-    font-size: 10px;
+    font-size: 11px;
     padding: 7px 9px;
   }
   .form-submit {
@@ -2892,47 +2660,10 @@ em {
     min-height: 50px;
   }
   .form-note {
-    font-size: 9px;
-  }
-  .site-footer {
-    padding: 34px 0 27px;
-  }
-  .footer-top {
-    gap: 20px;
-    padding-bottom: 27px;
-    flex-wrap: wrap;
-  }
-  .footer-brand img {
-    width: 73px;
-    height: 60px;
-  }
-  .footer-top > p {
-    padding-left: 20px;
-    font-size: 9px;
-  }
-  .footer-top em {
-    font-size: 18px;
-  }
-  .back-top {
-    font-size: 7px;
-    margin-left: 0;
-    width: 100%;
-    margin-top: 9px;
-    justify-content: flex-end;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    gap: 15px;
-    font-size: 12px;
-    padding-top: 21px;
-  }
-  .footer-bottom > div {
-    gap: 21px;
-    font-size: 12px;
-  }
-  .footer-disclaimer {
     font-size: 11px;
-    margin-top: 20px;
+  }
+  .site-footer .wrap {
+    width: min(var(--max, 1260px), calc(100% - 32px));
   }
   .dialog-content {
     padding: 42px 25px 28px;
@@ -2948,7 +2679,7 @@ em {
   }
   .brief-actions .button {
     min-height: 45px;
-    font-size: 10px;
+    font-size: 11px;
     padding: 10px 13px;
     gap: 10px;
   }
@@ -2975,7 +2706,7 @@ em {
   }
   #brief-summary {
     padding: 15px;
-    font-size: 10px;
+    font-size: 11px;
     max-height: 260px;
   }
 }
@@ -2983,31 +2714,21 @@ em {
   .wrap {
     width: calc(100% - 36px);
   }
-  .brand-descriptor {
-    display: none;
-  }
-  .nav-shell {
-    width: calc(100% - 28px);
-  }
-  .nav-cta {
-    padding: 9px 12px;
-    font-size: 9px;
-  }
   .hero h1 {
     font-size: 44px;
   }
   .hero-bottom {
     column-gap: 13px;
-    font-size: 7px;
+    font-size: 11px;
   }
   .hero-copy {
     font-size: 14px;
   }
   .hero-services {
-    font-size: 9px;
+    font-size: 11px;
   }
   .hero .eyebrow {
-    font-size: 6.5px;
+    font-size: 11px;
   }
   .partner-inner {
     gap: 16px;
@@ -3016,21 +2737,21 @@ em {
     width: 100px;
   }
   .partner-intro {
-    font-size: 7px;
+    font-size: 11px;
   }
   .service-bottom {
-    font-size: 8px;
+    font-size: 11px;
   }
   .scene-tabs button {
-    font-size: 9px;
+    font-size: 11px;
     padding-inline: 3px;
   }
   .scene-states > div {
     gap: 7px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .scene-states b {
-    font-size: 8px;
+    font-size: 11px;
   }
   .system-demo {
     padding: 20px 12px;
@@ -3050,10 +2771,10 @@ em {
     margin-left: 0;
   }
   .local-badge {
-    font-size: 7px;
+    font-size: 11px;
   }
   .local-app-note {
-    font-size: 6.5px;
+    font-size: 11px;
   }
   .brief-form-wrap {
     padding: 25px 17px;
@@ -3062,7 +2783,7 @@ em {
     font-size: 43px;
   }
   .brief-actions .button {
-    font-size: 9px;
+    font-size: 11px;
   }
   .hero {
     min-height: 710px;
@@ -3179,7 +2900,7 @@ em {
   font-size: 11px;
 }
 .demo-caveat {
-  font-size: 9px;
+  font-size: 11px;
 }
 .demo-response {
   font-size: 11px;
@@ -3188,10 +2909,10 @@ em {
   font-size: 11px;
 }
 .local-app-note {
-  font-size: 8px;
+  font-size: 11px;
 }
 .energy-map .small-note {
-  font-size: 9px;
+  font-size: 11px;
 }
 .dialog-service-note {
   font-size: 11px;
@@ -3209,7 +2930,7 @@ em {
     gap: 10px;
   }
   .brand-descriptor {
-    font-size: 5.8px;
+    font-size: 11px;
   }
   .form-field select {
     font-size: 16px;
@@ -3237,22 +2958,22 @@ em {
     font-size: 13px;
   }
   .local-badge {
-    font-size: 8.5px;
+    font-size: 11px;
   }
   .local-app-note {
-    font-size: 8px;
+    font-size: 11px;
   }
   .flow-node > b {
-    font-size: 9px;
+    font-size: 11px;
   }
   .cloud-node b {
-    font-size: 10px;
+    font-size: 11px;
   }
   .cloud-node div span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .demo-caveat {
-    font-size: 9px;
+    font-size: 11px;
   }
   .demo-response {
     font-size: 11px;
@@ -3281,7 +3002,7 @@ em {
     font-size: 13px;
   }
   .form-note {
-    font-size: 10px;
+    font-size: 11px;
   }
   .footer-disclaimer {
     font-size: 11px;
@@ -3292,10 +3013,10 @@ em {
     display: none;
   }
   .local-badge {
-    font-size: 8px;
+    font-size: 11px;
   }
   .local-app-note {
-    font-size: 7.5px;
+    font-size: 11px;
   }
 }
 .form-submit:disabled {
@@ -3389,7 +3110,7 @@ em {
   gap: 16px;
 }
 .room-choice > span {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.13em;
   white-space: nowrap;
   color: #7b866f;
@@ -3541,7 +3262,7 @@ em {
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 10px;
+  font-size: 11px;
   color: #f1f3e9;
   line-height: 1.4;
   background: #162d24d9;
@@ -3564,7 +3285,7 @@ em {
   background: #f0f0e1b8;
   padding: 4px 7px;
   border-radius: 2px;
-  font-size: 6.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
 }
 .room-view-bottom {
@@ -3591,14 +3312,14 @@ em {
 }
 #room-scene-time {
   white-space: nowrap;
-  font-size: 10px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   color: #f0f2e2;
 }
 #room-scene-time span {
   color: #d3dcc6;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0;
 }
 .room-transition-track {
@@ -3633,14 +3354,14 @@ em {
   margin-bottom: 13px;
 }
 .room-device-heading > p {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: #6b7a5b;
   margin: 0;
   font-weight: 600;
 }
 #room-transition-label {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.7;
   color: #68765e;
   display: flex;
@@ -3722,7 +3443,7 @@ em {
   color: inherit;
 }
 .device-name {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 550;
   color: inherit;
   transition: color 0.45s;
@@ -3738,7 +3459,7 @@ em {
   font-variant-numeric: tabular-nums;
 }
 .device-detail {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.6;
   color: #77806c;
   display: block;
@@ -3775,7 +3496,7 @@ em {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.5;
   color: #6b765f;
 }
@@ -3804,7 +3525,7 @@ em {
   min-height: 0;
 }
 .scene-moment {
-  font-size: 8px !important;
+  font-size: 11px !important;
   letter-spacing: 0.13em;
   color: #718564 !important;
   margin-bottom: 16px !important;
@@ -3843,7 +3564,7 @@ em {
   color: #6e8859;
 }
 .scene-story-points p {
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.7;
   margin: 0;
   color: #6a755f;
@@ -3882,7 +3603,7 @@ em {
   font-size: 11px;
 }
 .room-demo-note {
-  font-size: 9px !important;
+  font-size: 11px !important;
   line-height: 1.9 !important;
   color: #78816e !important;
   margin-top: 22px !important;
@@ -3894,7 +3615,7 @@ em {
   gap: 9px;
   margin: 22px 0 0;
   color: #6e7b61;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.8;
   max-width: 870px;
 }
@@ -3927,7 +3648,7 @@ em {
     padding: 17px;
   }
   .device-name {
-    font-size: 9px;
+    font-size: 11px;
   }
   .scene-states > .device-card {
     padding: 10px;
@@ -4007,10 +3728,10 @@ em {
     font-size: 13px;
   }
   .device-detail {
-    font-size: 9px;
+    font-size: 11px;
   }
   .room-concept-tag {
-    font-size: 7px;
+    font-size: 11px;
   }
   .room-choice {
     margin-left: auto;
@@ -4067,10 +3788,10 @@ em {
   }
   .room-choice > span {
     display: block;
-    font-size: 7px;
+    font-size: 11px;
   }
   .room-tabs button {
-    font-size: 10px;
+    font-size: 11px;
     min-height: 33px;
     padding: 6px 10px;
   }
@@ -4091,12 +3812,12 @@ em {
     gap: 9px;
   }
   .room-view-top > span:first-child {
-    font-size: 8px;
+    font-size: 11px;
     padding: 5px 8px;
     gap: 5px;
   }
   .room-concept-tag {
-    font-size: 5px;
+    font-size: 11px;
     padding: 3px 4px;
     letter-spacing: 0.1em;
   }
@@ -4108,10 +3829,10 @@ em {
     font-size: 18px;
   }
   #room-scene-time {
-    font-size: 8px;
+    font-size: 11px;
   }
   #room-scene-time span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .room-device-panel {
     padding: 14px;
@@ -4120,10 +3841,10 @@ em {
     margin-bottom: 11px;
   }
   .room-device-heading > p {
-    font-size: 7px;
+    font-size: 11px;
   }
   #room-transition-label {
-    font-size: 8px;
+    font-size: 11px;
   }
   .scene-states {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4139,7 +3860,7 @@ em {
     gap: 6px;
   }
   .device-name {
-    font-size: 10px;
+    font-size: 11px;
   }
   .scene-states .device-card b {
     font-size: 12px;
@@ -4149,7 +3870,7 @@ em {
     height: 15px;
   }
   .device-detail {
-    font-size: 8px;
+    font-size: 11px;
     min-height: 12px;
     margin-top: 2px;
   }
@@ -4159,7 +3880,7 @@ em {
     margin-top: 12px;
   }
   .device-legend > span {
-    font-size: 7px;
+    font-size: 11px;
     gap: 4px;
   }
   .experience-content {
@@ -4199,15 +3920,15 @@ em {
   }
   .room-demo-note {
     margin-top: 20px !important;
-    font-size: 9px !important;
+    font-size: 11px !important;
   }
   .room-section-note {
-    font-size: 9px;
+    font-size: 11px;
     margin-top: 23px;
     gap: 8px;
   }
   .scene-moment {
-    font-size: 8px !important;
+    font-size: 11px !important;
     margin-bottom: 10px !important;
   }
 }
@@ -4219,7 +3940,7 @@ em {
     justify-content: center;
   }
   .scene-tabs button {
-    font-size: 10px;
+    font-size: 11px;
     padding-inline: 5px;
     gap: 4px;
   }
@@ -4235,25 +3956,25 @@ em {
     min-height: 84px;
   }
   .device-name {
-    font-size: 9px;
+    font-size: 11px;
   }
   #scene-image-caption {
     font-size: 16px;
   }
   #room-scene-time {
-    font-size: 7px;
+    font-size: 11px;
   }
   #room-scene-time span {
-    font-size: 6px;
+    font-size: 11px;
   }
   #room-transition-label {
-    font-size: 7px;
+    font-size: 11px;
   }
   .device-legend {
     column-gap: 10px;
   }
   .device-legend > span {
-    font-size: 6.8px;
+    font-size: 11px;
   }
   .experience-intro h2 {
     font-size: 33px;
@@ -4303,7 +4024,7 @@ em {
 .specialty-title,
 .room-choice > span,
 .room-device-heading > p {
-  font-size: 10px;
+  font-size: 11px;
 }
 .main-nav > a {
   font-size: 12px;
@@ -4328,8 +4049,8 @@ em {
 }
 /* Keep scene controls, visual and live device states together. */
 .experience {
-  padding-top: 82px;
-  padding-bottom: 82px;
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
 .experience-intro {
   margin-bottom: 22px;
@@ -4386,14 +4107,14 @@ em {
   font-size: 13px;
 }
 .device-detail {
-  font-size: 9px;
+  font-size: 11px;
 }
 .device-legend {
   margin-top: 9px;
   padding-top: 9px;
 }
 .device-legend > span {
-  font-size: 9px;
+  font-size: 11px;
 }
 .room-section-note {
   font-size: 11px;
@@ -4497,22 +4218,22 @@ em {
     min-height: 78px;
   }
   .device-name {
-    font-size: 10px;
+    font-size: 11px;
   }
   .scene-states .device-card b {
     font-size: 12px;
   }
   .device-detail {
-    font-size: 8px;
+    font-size: 11px;
   }
   .device-legend {
     gap: 7px 10px;
   }
   .device-legend > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .room-section-note {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 
@@ -4623,7 +4344,7 @@ em {
   margin-top: 12px;
 }
 .room-demo-note {
-  font-size: 10px !important;
+  font-size: 11px !important;
   max-width: 900px;
   margin-top: 12px !important;
 }
@@ -4673,7 +4394,7 @@ em {
   display: block !important;
 }
 .device-explanation .scene-moment {
-  font-size: 7px !important;
+  font-size: 11px !important;
   margin-bottom: 5px !important;
 }
 .device-explanation .scene-panel h3 {
@@ -4682,7 +4403,7 @@ em {
   margin-bottom: 7px !important;
 }
 .device-explanation .scene-panel > p:not(.scene-moment) {
-  font-size: 9.5px !important;
+  font-size: 11px !important;
   line-height: 1.42 !important;
   margin-bottom: 7px !important;
 }
@@ -4704,12 +4425,12 @@ em {
   height: 15px !important;
 }
 .device-explanation .scene-story-points h4 {
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.25 !important;
   margin-bottom: 1px !important;
 }
 .device-explanation .scene-story-points p {
-  font-size: 8.5px !important;
+  font-size: 11px !important;
   line-height: 1.32 !important;
 }
 .device-explanation .scene-benefit {
@@ -4722,11 +4443,11 @@ em {
   height: 13px !important;
 }
 .device-explanation .scene-benefit p {
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.3 !important;
 }
 .device-explanation .text-link {
-  font-size: 8.5px !important;
+  font-size: 11px !important;
   margin-top: 5px !important;
 }
 .device-explanation .room-demo-note {
@@ -4755,7 +4476,7 @@ em {
     font-size: 11px !important;
   }
   .device-explanation .scene-story-points p {
-    font-size: 10px !important;
+    font-size: 11px !important;
   }
 }
 
@@ -4854,10 +4575,10 @@ em {
   margin-bottom: 8px !important;
 }
 .room-device-heading > p {
-  font-size: 10px !important;
+  font-size: 11px !important;
 }
 #room-transition-label {
-  font-size: 9px !important;
+  font-size: 11px !important;
 }
 .scene-states {
   display: grid !important;
@@ -4883,7 +4604,7 @@ em {
   flex: 0 0 14px;
 }
 .device-name {
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
   white-space: normal;
 }
@@ -4893,7 +4614,7 @@ em {
   line-height: 1.2 !important;
 }
 .device-detail {
-  font-size: 8.5px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
   margin-top: 2px !important;
   white-space: nowrap;
@@ -4911,14 +4632,14 @@ em {
   gap: 4px 8px !important;
 }
 .device-legend > span {
-  font-size: 8px !important;
+  font-size: 11px !important;
 }
 .device-explanation {
   margin-top: 6px !important;
   padding-top: 6px !important;
 }
 .device-explanation .scene-moment {
-  font-size: 8px !important;
+  font-size: 11px !important;
   margin-bottom: 3px !important;
 }
 .device-explanation .scene-panel h3 {
@@ -4927,7 +4648,7 @@ em {
   margin-bottom: 4px !important;
 }
 .device-explanation .scene-panel > p:not(.scene-moment) {
-  font-size: 9.5px !important;
+  font-size: 11px !important;
   line-height: 1.3 !important;
   margin-bottom: 4px !important;
 }
@@ -4944,12 +4665,12 @@ em {
   flex: 0 0 12px;
 }
 .device-explanation .scene-story-points h4 {
-  font-size: 9.5px !important;
+  font-size: 11px !important;
   line-height: 1.15 !important;
   margin: 0 0 1px !important;
 }
 .device-explanation .scene-story-points p {
-  font-size: 8.5px !important;
+  font-size: 11px !important;
   line-height: 1.25 !important;
 }
 .device-explanation .scene-benefit {
@@ -4957,10 +4678,10 @@ em {
   margin: 2px 0 !important;
 }
 .device-explanation .scene-benefit p {
-  font-size: 9.5px !important;
+  font-size: 11px !important;
 }
 .device-explanation .text-link {
-  font-size: 9px !important;
+  font-size: 11px !important;
   margin-top: 2px !important;
 }
 @media (max-width: 1050px) {
@@ -4980,10 +4701,10 @@ em {
     height: 88px !important;
   }
   .device-name {
-    font-size: 10px !important;
+    font-size: 11px !important;
   }
   .device-detail {
-    font-size: 8.5px !important;
+    font-size: 11px !important;
   }
 }
 
@@ -5127,7 +4848,7 @@ em {
 }
 
 .device-panel-tag {
-  font-size: 9.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   color: #2e543b !important;
@@ -5138,7 +4859,7 @@ em {
 
 .room-device-heading > p,
 .device-panel-title-wrap > p {
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 650 !important;
   letter-spacing: 0.12em !important;
   color: #556c54 !important;
@@ -5216,7 +4937,7 @@ em {
 }
 
 .device-name {
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
   color: #234330 !important;
   letter-spacing: 0.01em !important;
@@ -5235,7 +4956,7 @@ em {
 }
 
 .device-detail {
-  font-size: 10px !important;
+  font-size: 11px !important;
   line-height: 1.2 !important;
   color: #4f6652 !important;
   margin-top: 0 !important;
@@ -5280,7 +5001,7 @@ em {
 }
 
 .device-explanation .scene-moment {
-  font-size: 9.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
   color: #4f7058 !important;

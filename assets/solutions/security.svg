@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+              id="alarm-house-preview"
+              preserveAspectRatio="xMidYMid meet"
+              viewBox="0 0 800 460"
+              role="img"
+              aria-label="Smart house with interactive front door, window, security camera and siren"
+            >
+              <rect width="800" height="460" fill="#dcece8" />
+              <rect y="350" width="800" height="110" fill="#a1bda1" />
+              <path
+                d="M75 174L396 35L721 174"
+                fill="#648b78"
+                stroke="#345947"
+                stroke-width="10"
+              />
+              <rect
+                x="107"
+                y="173"
+                width="580"
+                height="216"
+                fill="#e7e7db"
+                stroke="#9bada0"
+                stroke-width="8"
+              />
+              <rect
+                x="167"
+                y="208"
+                width="178"
+                height="145"
+                fill="#9fcbd0"
+                stroke="#f9faf6"
+                stroke-width="11"
+              />
+              <path d="M256 210V350" stroke="#fff" stroke-width="7" />
+              <g id="window-leaf">
+                <rect
+                  x="169"
+                  y="210"
+                  width="174"
+                  height="143"
+                  fill="#a9d1d0"
+                  fill-opacity=".2"
+                  stroke="#547969"
+                  stroke-width="7"
+                />
+              </g>
+              <rect
+                x="463"
+                y="201"
+                width="145"
+                height="188"
+                fill="#6d9782"
+                stroke="#fff"
+                stroke-width="10"
+              />
+              <g id="door-leaf">
+                <rect
+                  x="466"
+                  y="205"
+                  width="139"
+                  height="180"
+                  fill="#426e59"
+                  stroke="#315744"
+                  stroke-width="6"
+                />
+                <rect x="486" y="222" width="74" height="72" fill="#9dbfb6" />
+                <circle cx="583" cy="307" r="6" fill="#ffdc9a" />
+              </g>
+              <rect
+                x="358"
+                y="173"
+                width="68"
+                height="42"
+                rx="9"
+                fill="#f5f8f2"
+                stroke="#648b78"
+                stroke-width="4"
+              />
+              <circle
+                id="siren-led-preview"
+                cx="392"
+                cy="194"
+                r="15"
+                fill="#e94b48"
+              />
+              <rect
+                x="648"
+                y="198"
+                width="68"
+                height="27"
+                rx="9"
+                fill="#fff"
+                stroke="#668b7a"
+                stroke-width="4"
+              />
+              <circle cx="666" cy="212" r="9" fill="#234e40" />
+              <g id="alarm-effects-preview" opacity="1">
+                <path
+                  d="M101 300L50 393M688 300L744 393"
+                  stroke="#ffe398"
+                  stroke-width="32"
+                  opacity=".55"
+                />
+                <rect
+                  x="225"
+                  y="394"
+                  width="350"
+                  height="48"
+                  rx="12"
+                  fill="#b9433c"
+                />
+                <text
+                  x="400"
+                  y="424"
+                  text-anchor="middle"
+                  font-size="20"
+                  fill="white"
+                  font-weight="bold"
+                >
+                  INTRUSION · ALARM ON
+                </text>
+              </g>
+              <g fill="#173b32">
+                <rect x="177" y="158" width="158" height="34" rx="15" />
+                <rect x="466" y="155" width="140" height="34" rx="15" />
+              </g>
+              <g
+                fill="white"
+                font-size="15"
+                font-weight="bold"
+                text-anchor="middle"
+              >
+                <text x="256" y="181">WINDOW SENSOR</text>
+                <text x="536" y="178">DOOR SENSOR</text>
+              </g>
+            </svg>

@@ -1,18 +1,3 @@
-:root {
-  --ink: #213d34;
-  --forest: #173b32;
-  --deep: #102b24;
-  --green: #356a48;
-  --lime: #d4e5ae;
-  --paper: #f8f8f2;
-  --muted: #65736b;
-  --line: #dfe5db;
-  --font-primary:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --serif: var(--font-primary);
-  --sans: var(--font-primary);
-}
 html {
   font-family: var(--font-primary);
   scroll-behavior: smooth;
@@ -44,8 +29,8 @@ a {
   color: inherit;
 }
 .wrap {
-  width: min(1260px, calc(100% - 64px));
-  margin: auto;
+  width: min(var(--max, 1260px), calc(100% - 64px));
+  margin-inline: auto;
 }
 .wrap h1 em {
   color: #617656;
@@ -400,7 +385,7 @@ a {
   line-height: 1;
 }
 .image-pending small {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -411,7 +396,7 @@ a {
   flex: 1;
 }
 .product-category {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #718577;
@@ -463,10 +448,13 @@ a {
 }
 .consult {
   background: #eaf1e7;
-  border-top: 1px solid #dae5d7;
-  margin-top: 32px;
-  margin-bottom: 16px;
-  padding: 56px 0;
+  padding: 64px 0;
+  text-align: center;
+}
+.consult .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .consult .eyebrow {
   font-size: 11px;
@@ -488,7 +476,7 @@ a {
   color: #526757;
   max-width: 680px;
   line-height: 1.6;
-  margin: 0 0 24px;
+  margin: 0 auto 24px;
 }
 .consult-cta {
   display: inline-flex;
@@ -514,92 +502,7 @@ a {
   line-height: 1.6;
   color: #728475;
   max-width: 780px;
-  margin: 24px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid #d5e0d1;
-}
-.site-footer {
-  background: #0a2922;
-  padding: 48px 0 27px;
-}
-.footer-top {
-  display: flex;
-  align-items: center;
-  gap: 45px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid #1e4a3a;
-}
-.footer-brand img {
-  width: 88px;
-  height: 72px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
-.footer-top > p {
-  font-size: 11px;
-  color: #8ab89e;
-  line-height: 1.9;
-  margin: 0;
-  padding-left: 33px;
-  border-left: 1px solid #1e4a3a;
-}
-.footer-top em {
-  font-size: 20px;
-  color: #c8e6d4;
-  letter-spacing: -0.02em;
-}
-.back-top {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 8px;
-  letter-spacing: 0.13em;
-  color: #6aab85;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-.back-top:hover {
-  color: #c8e6d4;
-  transform: translateY(-2px);
-}
-.back-top .icon {
-  height: 17px;
-  width: 17px;
-  stroke: currentColor;
-}
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  color: #7aab8e;
-  font-size: 12px;
-  padding-top: 22px;
-}
-.footer-bottom > div {
-  display: flex;
-  gap: 25px;
-}
-.footer-bottom .inline-button {
-  text-decoration: none;
-  color: inherit;
-}
-.footer-bottom a {
-  color: inherit;
-}
-.footer-bottom a:hover,
-.footer-bottom .inline-button:hover {
-  text-decoration: underline;
-}
-.footer-disclaimer {
-  font-size: 11px;
-  color: #4e7a62;
-  line-height: 1.9;
-  margin: 18px 0 0;
-  max-width: 1060px;
+  margin: 20px auto 0;
 }
 dialog {
   border: 0;
@@ -966,7 +869,7 @@ dialog::backdrop {
   color: #a7b6a8;
 }
 .image-pending small {
-  font-size: 10px;
+  font-size: 11px;
 }
 .filters {
   gap: 11px;
@@ -1000,7 +903,7 @@ dialog::backdrop {
     gap: 10px;
   }
   .nav-cta {
-    font-size: 9px;
+    font-size: 11px;
     padding: 8px 11px;
     min-height: 34px;
     gap: 8px;

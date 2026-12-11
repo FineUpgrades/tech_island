@@ -1,0 +1,233 @@
+<svg
+              preserveAspectRatio="xMidYMid slice"
+              id="dog-scene-preview"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 900 520"
+              role="img"
+              aria-label="Home garden with dog kennel, opening kennel gate, happy dog, smoke alarm and intruder"
+            >
+              <defs>
+                <linearGradient id="ds" x2="0" y2="1">
+                  <stop stop-color="#e8f1ec" />
+                  <stop offset="1" stop-color="#a8c9c0" />
+                </linearGradient>
+              </defs>
+              <rect width="900" height="520" fill="url(#ds)" />
+              <rect y="355" width="900" height="165" fill="#91b68f" />
+              <path d="M20 165L250 60L476 165Z" fill="#668576" />
+              <rect x="48" y="165" width="390" height="220" fill="#e5e7d9" />
+              <rect
+                x="76"
+                y="204"
+                width="142"
+                height="122"
+                fill="#a9c9c6"
+                stroke="#f6f6ee"
+                stroke-width="12"
+              />
+              <path d="M145 204V326" stroke="#f6f6ee" stroke-width="7" />
+              <rect
+                x="279"
+                y="221"
+                width="120"
+                height="165"
+                fill="#769587"
+                stroke="#f5f7f1"
+                stroke-width="10"
+              />
+              <path
+                d="M72 295L135 255H415L470 295"
+                fill="#bbc8b7"
+                stroke="#54705f"
+                stroke-width="9"
+              />
+              <rect
+                x="73"
+                y="294"
+                width="400"
+                height="158"
+                fill="#d4e0d3"
+                fill-opacity=".35"
+                stroke="#526d5c"
+                stroke-width="8"
+              />
+
+              <rect
+                x="351"
+                y="269"
+                width="123"
+                height="27"
+                rx="6"
+                fill="#244837"
+              />
+              <text
+                x="412"
+                y="287"
+                fill="#fff"
+                font-size="15"
+                font-family="Arial"
+                text-anchor="middle"
+                font-weight="700"
+              >
+                SMART KENNEL
+              </text>
+              <path
+                d="M474 450Q620 424 900 457"
+                fill="none"
+                stroke="#e7deca"
+                stroke-width="64"
+              />
+              <g id="dog-animal">
+                <path
+                  id="dog-tail"
+                  d="M177 397Q137 357 126 378"
+                  fill="none"
+                  stroke="#aa7d4d"
+                  stroke-width="17"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="249" cy="410" rx="76" ry="44" fill="#ba8d5b" />
+                <rect
+                  x="216"
+                  y="430"
+                  width="22"
+                  height="43"
+                  rx="10"
+                  fill="#a8784a"
+                />
+                <rect
+                  x="284"
+                  y="430"
+                  width="22"
+                  height="43"
+                  rx="10"
+                  fill="#a8784a"
+                />
+                <circle cx="311" cy="375" r="48" fill="#ba8d5b" />
+                <path
+                  d="M278 350L268 303L306 329M333 334L362 305L353 356"
+                  fill="#9c7048"
+                />
+                <ellipse cx="335" cy="390" rx="28" ry="17" fill="#d9b48a" />
+                <circle cx="332" cy="387" r="8" fill="#273b31" />
+                <circle cx="301" cy="368" r="5" fill="#273b31" />
+                <circle cx="344" cy="366" r="5" fill="#273b31" />
+                <path d="M334 407Q345 427 359 406" fill="#e68a8b" />
+              </g>
+              <!-- Foreground kennel bars: drawn AFTER the dog so he is visibly inside the enclosure -->
+              <g id="dog-kennel-front" pointer-events="none">
+                <path
+                  d="M73 295V452M108 297V451M147 297V451M186 297V451M225 297V451M264 297V451M303 297V451M342 297V451M368 297V452"
+                  stroke="#405e4e"
+                  stroke-width="7"
+                  fill="none"
+                />
+                <path
+                  d="M73 296H368M73 451H368"
+                  stroke="#405e4e"
+                  stroke-width="9"
+                  fill="none"
+                />
+                <path
+                  d="M77 308H362"
+                  stroke="#e1e9dd"
+                  stroke-width="2"
+                  opacity=".65"
+                />
+              </g>
+              <g
+                id="dog-gate"
+                style="transform-box: fill-box; transform-origin: left center"
+              >
+                <rect
+                  x="368"
+                  y="297"
+                  width="104"
+                  height="154"
+                  fill="#c3d5c7"
+                  fill-opacity=".6"
+                  stroke="#375645"
+                  stroke-width="8"
+                />
+                <path
+                  d="M404 300V446M439 300V446"
+                  stroke="#526d5c"
+                  stroke-width="6"
+                />
+              </g>
+              <g id="dog-smoke" opacity="0">
+                <path
+                  d="M510 194Q470 156 508 122T508 59M550 202Q516 154 555 120T553 55"
+                  fill="none"
+                  stroke="#7d8a84"
+                  stroke-width="15"
+                  opacity=".7"
+                  stroke-linecap="round"
+                />
+                <circle cx="412" cy="191" r="19" fill="#d85245" />
+                <circle
+                  cx="412"
+                  cy="191"
+                  r="32"
+                  fill="none"
+                  stroke="#d85245"
+                  stroke-width="6"
+                />
+                <rect
+                  x="488"
+                  y="238"
+                  width="348"
+                  height="58"
+                  rx="10"
+                  fill="#ac483d"
+                />
+                <text
+                  x="506"
+                  y="261"
+                  font-size="19"
+                  fill="#fff"
+                  font-weight="700"
+                >
+                  SMOKE DETECTED
+                </text>
+                <text x="506" y="283" font-size="15" fill="#fff">
+                  Kennel opened · Dog exits safely
+                </text>
+              </g>
+              <g id="dog-burglar" opacity="0">
+                <circle cx="790" cy="350" r="28" fill="#596a60" />
+                <path
+                  d="M756 398Q788 363 824 398L842 467H740Z"
+                  fill="#596a60"
+                />
+                <path d="M762 326L789 305L817 327" fill="#43554b" />
+                <rect
+                  x="518"
+                  y="287"
+                  width="187"
+                  height="39"
+                  rx="19"
+                  fill="#fff"
+                />
+                <text
+                  x="612"
+                  y="312"
+                  font-size="18"
+                  font-weight="700"
+                  text-anchor="middle"
+                  fill="#885a3c"
+                >
+                  WOOF! WOOF!
+                </text>
+                <text
+                  x="790"
+                  y="499"
+                  font-size="17"
+                  text-anchor="middle"
+                  fill="#7d4e3e"
+                  font-weight="700"
+                >
+                  INTRUDER
+                </text>
+              </g>
+            </svg>

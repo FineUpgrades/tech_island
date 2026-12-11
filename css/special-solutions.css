@@ -1,16 +1,4 @@
 /* Techisland - Special Solutions Catalog */
-:root {
-  --forest: #173b32;
-  --green: #356a48;
-  --ink: #213d34;
-  --paper: #f8f8f2;
-  --line: #dfe5db;
-  --font-primary:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --serif: var(--font-primary);
-  --sans: var(--font-primary);
-}
 
 * {
   box-sizing: border-box;
@@ -23,9 +11,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-primary);
-  color: #183129;
-  background: #fbfcf8;
-  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -37,17 +26,15 @@ textarea {
 }
 
 .wrap {
-  width: min(1260px, calc(100% - 64px));
-  margin: auto;
+  width: min(var(--max, 1260px), calc(100% - 64px));
+  margin-inline: auto;
 }
 .wrap h1 em {
-  color: #d3dfb7;
+  color: var(--lime);
 }
 .catalog-hero {
-  background: linear-gradient(135deg, #0d2e27 0%, #173f34 100%);
+  background: linear-gradient(135deg, var(--deep) 0%, var(--forest) 100%);
   padding: 42px 0 36px;
-}
-.catalog-hero {
   border-bottom: 1px solid var(--line);
 }
 
@@ -278,6 +265,7 @@ textarea {
 }
 
 /* Uniform, scaled visual frame across all 10 cards */
+.catalog .cards > .card > .card-thumb,
 .catalog .cards > .card > .menu-illustration,
 .catalog .cards > .card > .card-svg,
 .catalog .cards > .card > .pool43-scene,
@@ -352,7 +340,7 @@ textarea {
 }
 
 .sector-badge {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -364,7 +352,7 @@ textarea {
 }
 
 .domain-tag {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;

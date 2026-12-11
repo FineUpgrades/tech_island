@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+                id="gate-menu-scene"
+                viewBox="0 0 900 540"
+                role="img"
+                aria-label="Modern house entrance and motorized sliding gate that opens and closes"
+              >
+                <defs>
+                  <linearGradient id="gsky" x2="0" y2="1">
+                    <stop stop-color="#dcebe6" />
+                    <stop offset="1" stop-color="#a8c5b7" />
+                  </linearGradient>
+                  <linearGradient id="gwall" x2="0" y2="1">
+                    <stop stop-color="#f3f0e8" />
+                    <stop offset="1" stop-color="#c5c4b5" />
+                  </linearGradient>
+                  <linearGradient id="gdrive" x2="0" y2="1">
+                    <stop stop-color="#b7b9b0" />
+                    <stop offset="1" stop-color="#e4e0d5" />
+                  </linearGradient>
+                </defs>
+                <rect width="900" height="540" fill="url(#gsky)" />
+                <path d="M0 385H900V540H0Z" fill="url(#gdrive)" />
+                <path
+                  d="M0 442H900"
+                  stroke="#fff"
+                  stroke-width="3"
+                  opacity=".6"
+                />
+                <path d="M90 237L352 76L630 230V391H90Z" fill="url(#gwall)" />
+                <path
+                  d="M72 238L352 62L653 237"
+                  stroke="#566f5f"
+                  stroke-width="24"
+                  fill="none"
+                  stroke-linejoin="round"
+                />
+                <rect
+                  x="180"
+                  y="245"
+                  width="130"
+                  height="145"
+                  fill="#799c9a"
+                  stroke="#f5f5ec"
+                  stroke-width="13"
+                />
+                <path d="M245 250V390" stroke="#f5f5ec" stroke-width="7" />
+                <rect x="383" y="233" width="108" height="157" fill="#485c4f" />
+                <circle cx="476" cy="316" r="5" fill="#d7d0b2" />
+                <rect
+                  x="513"
+                  y="266"
+                  width="84"
+                  height="124"
+                  fill="#91aba5"
+                  stroke="#f5f5ec"
+                  stroke-width="10"
+                />
+                <path d="M40 395H860" stroke="#d8d1c1" stroke-width="15" />
+                <rect x="25" y="295" width="92" height="124" fill="#c4bdac" />
+                <rect x="780" y="295" width="95" height="124" fill="#c4bdac" />
+                <rect
+                  x="42"
+                  y="312"
+                  width="56"
+                  height="21"
+                  rx="3"
+                  fill="#345847"
+                />
+                <text
+                  x="70"
+                  y="327"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="12"
+                  font-weight="700"
+                >
+                  GATE
+                </text>
+                <g id="gate-panel" class="gate-panel">
+                  <rect
+                    x="115"
+                    y="315"
+                    width="666"
+                    height="103"
+                    rx="4"
+                    fill="#2d4439"
+                    stroke="#6e8576"
+                    stroke-width="5"
+                  />
+                  <path
+                    d="M134 325V410M166 325V410M198 325V410M230 325V410M262 325V410M294 325V410M326 325V410M358 325V410M390 325V410M422 325V410M454 325V410M486 325V410M518 325V410M550 325V410M582 325V410M614 325V410M646 325V410M678 325V410M710 325V410M742 325V410"
+                    stroke="#a7b6a7"
+                    stroke-width="7"
+                  />
+                  <path d="M117 354H780" stroke="#152d25" stroke-width="10" />
+                </g>
+                <rect
+                  x="760"
+                  y="378"
+                  width="39"
+                  height="37"
+                  rx="5"
+                  fill="#f0f1e9"
+                  stroke="#567366"
+                  stroke-width="4"
+                />
+                <circle
+                  id="gate-indicator"
+                  cx="780"
+                  cy="394"
+                  r="8"
+                  fill="#6da68a"
+                />
+                <g id="gate-car" opacity="0">
+                  <path
+                    d="M340 373H503L526 399H315Z"
+                    fill="#d9e5e3"
+                    stroke="#5a7670"
+                    stroke-width="5"
+                  />
+                  <rect
+                    x="352"
+                    y="362"
+                    width="133"
+                    height="24"
+                    rx="8"
+                    fill="#a6c1bd"
+                  />
+                  <circle cx="361" cy="406" r="15" fill="#253a34" />
+                  <circle cx="486" cy="406" r="15" fill="#253a34" />
+                </g>
+                <g id="gate-label">
+                  <rect
+                    x="310"
+                    y="454"
+                    width="280"
+                    height="51"
+                    rx="12"
+                    fill="#153e31"
+                  />
+                  <text
+                    id="gate-svg-status"
+                    x="450"
+                    y="485"
+                    text-anchor="middle"
+                    fill="white"
+                    font-size="23"
+                    font-weight="700"
+                  >
+                    GATE CLOSED
+                  </text>
+                </g>
+              </svg>

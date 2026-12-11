@@ -376,7 +376,6 @@
         </svg>
       </span>
       <span class="ti-hex-trigger-text">
-        <span class="ti-hex-trigger-eyebrow">Hex Map · Test</span>
         <span class="ti-hex-trigger-label" id="ti-hex-trigger-label">${NODE_MAP[activeNodeId].label}</span>
       </span>
     `;

@@ -1,0 +1,164 @@
+<svg
+              id="course-menu"
+              viewBox="0 0 900 480"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Golf course with six sprinkler heads watering fairways, greens and landscaped areas"
+            >
+              <defs>
+                <linearGradient id="skycourse" x2="0" y2="1">
+                  <stop stop-color="#b6dce9" />
+                  <stop offset="1" stop-color="#f2eed1" />
+                </linearGradient>
+                <g id="jet">
+                  <path
+                    d="M0 0Q-48 -95 -112 -12M0 0Q48 -95 112 -12M0 0Q-22 -99 -49 -27M0 0Q22 -99 49 -27"
+                    fill="none"
+                    stroke="#e9fcff"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M0 0Q-48 -95 -112 -12M0 0Q48 -95 112 -12"
+                    fill="none"
+                    stroke="#68cce9"
+                    stroke-width="3"
+                    stroke-dasharray="9 12"
+                  />
+                </g>
+              </defs>
+              <rect width="900" height="480" fill="url(#skycourse)" />
+              <path d="M0 217Q210 155 470 216T900 205V480H0Z" fill="#80ac7b" />
+              <path d="M0 294Q210 205 450 277T900 248V480H0Z" fill="#78ae64" />
+              <path
+                d="M0 382Q230 266 448 362T900 322"
+                fill="none"
+                stroke="#b3d888"
+                stroke-width="86"
+              />
+              <path
+                d="M245 344Q344 282 470 333T678 341Q576 405 405 369T245 344Z"
+                fill="#70b5c2"
+                stroke="#e3dcb9"
+                stroke-width="10"
+              />
+              <path
+                d="M725 375Q791 344 872 377Q852 422 736 428Z"
+                fill="#bedf8b"
+              />
+              <path d="M789 395V320" stroke="#fff" stroke-width="4" />
+              <path d="M789 321l42 14-42 11Z" fill="#fff" />
+              <path
+                d="M39 423Q104 388 181 427Q163 461 45 466Z"
+                fill="#e6d7b1"
+              />
+              <g transform="translate(697 120)">
+                <path
+                  d="M0 52L86 0L178 53L164 64L86 20L10 64Z"
+                  fill="#536f60"
+                />
+                <path d="M14 65L86 28L164 65V145H14Z" fill="#eee9dd" />
+                <rect
+                  x="36"
+                  y="81"
+                  width="42"
+                  height="52"
+                  fill="#a6c9c6"
+                  stroke="white"
+                  stroke-width="6"
+                />
+                <rect
+                  x="99"
+                  y="81"
+                  width="47"
+                  height="52"
+                  fill="#a6c9c6"
+                  stroke="white"
+                  stroke-width="6"
+                />
+              </g>
+              <g stroke="#68866b" stroke-width="10">
+                <path d="M105 270L118 141M205 251L215 117M826 268L818 171" />
+              </g>
+              <g fill="#387d50">
+                <path
+                  d="M118 143Q59 85 17 125L118 143Q103 78 145 63L118 143Q171 91 199 128L118 143Q159 171 161 197L118 143Q70 176 36 153Z"
+                />
+                <path
+                  d="M215 119Q165 69 128 108L215 119Q198 62 243 53L215 119Q262 77 294 113L215 119Z"
+                />
+                <path
+                  d="M818 171Q765 117 737 156L818 171Q802 105 849 97L818 171Q862 127 896 155L818 171Z"
+                />
+              </g>
+              <g fill="#225b44" stroke="#d9e5d1" stroke-width="3">
+                <circle cx="155" cy="351" r="10" />
+                <circle cx="333" cy="276" r="10" />
+                <circle cx="539" cy="291" r="10" />
+                <circle cx="738" cy="352" r="10" />
+                <circle cx="418" cy="442" r="10" />
+                <circle cx="824" cy="445" r="10" />
+              </g>
+              <g
+                class="sprinkler-head active"
+                data-zone="Fairways"
+                transform="translate(155 351)"
+              >
+                <use href="#jet" />
+              </g>
+              <g
+                class="sprinkler-head active"
+                data-zone="Fairways"
+                transform="translate(333 276) scale(.8)"
+              >
+                <use href="#jet" />
+              </g>
+              <g
+                class="sprinkler-head active"
+                data-zone="Fairways"
+                transform="translate(539 291) scale(.9)"
+              >
+                <use href="#jet" />
+              </g>
+              <g
+                class="sprinkler-head active"
+                data-zone="Greens"
+                transform="translate(738 352) scale(.7)"
+              >
+                <use href="#jet" />
+              </g>
+              <g
+                class="sprinkler-head active"
+                data-zone="Landscaping"
+                transform="translate(418 442)"
+              >
+                <use href="#jet" />
+              </g>
+              <g
+                class="sprinkler-head active"
+                data-zone="Landscaping"
+                transform="translate(824 445) scale(.7)"
+              >
+                <use href="#jet" />
+              </g>
+              <rect
+                x="22"
+                y="20"
+                width="216"
+                height="43"
+                rx="10"
+                fill="#173b32"
+              />
+              <circle id="spr-led" cx="44" cy="42" r="8" fill="#b3c0b7" />
+              <text
+                id="spr-svg-state-menu"
+                x="62"
+                y="49"
+                fill="white"
+                font-size="18"
+                font-family="Arial"
+                font-weight="700"
+              >
+                SPRINKLERS OFF
+              </text>
+            </svg>

@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+              id="ev-menu-preview"
+              preserveAspectRatio="xMidYMid meet"
+              viewBox="0 0 860 520"
+              role="img"
+              aria-label="Solar home, hybrid inverter, home battery, EV V2L, generator and backup selector"
+            >
+              <rect width="860" height="520" fill="#e8f0e9" />
+              <path d="M0 415H860V520H0Z" fill="#b6ccb7" />
+              <path
+                d="M125 215L340 80L560 215L340 343Z"
+                fill="#5a806e"
+                stroke="#355d49"
+                stroke-width="8"
+              />
+              <path
+                d="M128 228L340 350L552 228V415L340 470L128 415Z"
+                fill="#e4e6d8"
+                stroke="#789582"
+                stroke-width="7"
+              />
+              <g fill="#2e5b6d" stroke="#aad0d1" stroke-width="5">
+                <path d="M218 208L311 152L384 193L290 248Z" />
+                <path d="M324 143L419 196L492 239L399 184Z" />
+              </g>
+              <path
+                d="M185 314L283 366V419L185 376Z"
+                fill="#a8cdcb"
+                stroke="#63887d"
+                stroke-width="7"
+              />
+              <path
+                d="M402 357L492 324V406L402 434Z"
+                fill="#a8cdcb"
+                stroke="#63887d"
+                stroke-width="7"
+              />
+              <rect
+                x="12"
+                y="290"
+                width="133"
+                height="109"
+                rx="10"
+                fill="white"
+                stroke="#648773"
+                stroke-width="5"
+              />
+              <text
+                x="79"
+                y="320"
+                text-anchor="middle"
+                font-size="17"
+                fill="#244f3b"
+                font-weight="bold"
+              >
+                HYBRID
+              </text>
+              <text
+                x="79"
+                y="340"
+                text-anchor="middle"
+                font-size="17"
+                fill="#244f3b"
+                font-weight="bold"
+              >
+                INVERTER
+              </text>
+              <rect
+                x="32"
+                y="354"
+                width="92"
+                height="26"
+                rx="5"
+                fill="#315d4a"
+              />
+              <rect
+                x="12"
+                y="419"
+                width="135"
+                height="83"
+                rx="9"
+                fill="white"
+                stroke="#648773"
+                stroke-width="5"
+              />
+              <text
+                x="79"
+                y="446"
+                text-anchor="middle"
+                font-size="14"
+                fill="#244f3b"
+                font-weight="bold"
+              >
+                HOME BATTERY
+              </text>
+              <rect
+                x="27"
+                y="461"
+                width="102"
+                height="24"
+                rx="4"
+                fill="#d7e2d8"
+              />
+              <rect
+                id="ev-battery-fill"
+                x="30"
+                y="464"
+                width="43"
+                height="18"
+                fill="#4da879"
+              />
+              <g transform="translate(625 350)">
+                <path
+                  d="M0 60L30 23H156L186 60V94H0Z"
+                  fill="#477c88"
+                  stroke="#305e67"
+                  stroke-width="5"
+                />
+                <circle
+                  cx="38"
+                  cy="95"
+                  r="21"
+                  fill="#29454b"
+                  stroke="white"
+                  stroke-width="6"
+                />
+                <circle
+                  cx="152"
+                  cy="95"
+                  r="21"
+                  fill="#29454b"
+                  stroke="white"
+                  stroke-width="6"
+                />
+                <text
+                  x="95"
+                  y="78"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="22"
+                  font-weight="bold"
+                >
+                  EV V2L
+                </text>
+              </g>
+              <g transform="translate(648 94)">
+                <rect
+                  width="153"
+                  height="95"
+                  rx="9"
+                  fill="#f2f4ed"
+                  stroke="#638573"
+                  stroke-width="5"
+                />
+                <rect
+                  x="18"
+                  y="15"
+                  width="115"
+                  height="48"
+                  rx="6"
+                  fill="#527967"
+                />
+                <text
+                  x="75"
+                  y="44"
+                  text-anchor="middle"
+                  fill="white"
+                  font-size="16"
+                  font-weight="bold"
+                >
+                  GENERATOR
+                </text>
+                <circle cx="32" cy="92" r="12" fill="#344f42" />
+                <circle cx="120" cy="92" r="12" fill="#344f42" />
+              </g>
+              <rect
+                x="608"
+                y="244"
+                width="222"
+                height="60"
+                rx="9"
+                fill="white"
+                stroke="#6b8d79"
+                stroke-width="5"
+              />
+              <text
+                x="720"
+                y="266"
+                text-anchor="middle"
+                fill="#234e39"
+                font-size="14"
+                font-weight="bold"
+              >
+                EXCLUSIVE SOURCE
+              </text>
+              <text
+                id="ev-selector-text"
+                x="720"
+                y="288"
+                text-anchor="middle"
+                fill="#234e39"
+                font-size="19"
+                font-weight="bold"
+              >
+                STANDBY
+              </text>
+              <g
+                stroke-width="9"
+                fill="none"
+                stroke-dasharray="15 13"
+                stroke-linecap="round"
+              >
+                <path
+                  id="ev-solar-flow"
+                  d="M297 224L200 285L146 340"
+                  stroke="#e8b647"
+                />
+                <path
+                  id="ev-v2l-flow"
+                  d="M701 359L719 305L607 272L360 304L146 341"
+                  stroke="#4aa7d5"
+                />
+                <path
+                  id="ev-generator-flow"
+                  d="M720 191V244L608 272L360 304L146 341"
+                  stroke="#d9954d"
+                />
+                <path id="ev-charge-flow" d="M78 400V421" stroke="#51a67a" />
+              </g>
+              <rect
+                x="340"
+                y="475"
+                width="240"
+                height="36"
+                rx="18"
+                fill="white"
+              />
+              <circle
+                id="ev-grid-dot"
+                cx="360"
+                cy="493"
+                r="10"
+                fill="#56a875"
+              />
+              <text
+                id="ev-grid-text"
+                x="382"
+                y="500"
+                font-size="17"
+                fill="#2c5941"
+                font-weight="bold"
+              >
+                GRID AVAILABLE
+              </text>
+              <text
+                x="320"
+                y="57"
+                font-size="21"
+                fill="#315b43"
+                font-weight="bold"
+              >
+                SOLAR PANELS
+              </text>
+            </svg>

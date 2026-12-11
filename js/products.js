@@ -1,9 +1,7 @@
 "use strict";
 
-import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
-
-(async () => {
-  // --- Dynamic Firebase Products Loading (Optional / Non-breaking) ---
+(() => {
+  // --- Dynamic Firebase Products Loading (Non-blocking background hydration) ---
   const productGrid = document.getElementById("product-grid");
   const sublimeContainer = document.querySelector(".sublime-products");
 
@@ -22,82 +20,6 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
     return "../assets/logo.png";
   }
 
-  if (isFirebaseConfigured() && productGrid) {
-    try {
-      const dbProducts = await getProductsFromDb();
-      if (dbProducts && dbProducts.length > 0) {
-        // Render standard products
-        const standardList = dbProducts.filter((p) => !p.isSublime);
-        const sublimeList = dbProducts.filter((p) => p.isSublime);
-
-        if (standardList.length > 0) {
-          productGrid.innerHTML = standardList
-            .map((p) => {
-              const src = p.imageUrl || p.image || "";
-              const formattedSrc = sanitizeProductImageSrc(src);
-
-              return `
-                <article
-                  class="product-card"
-                  data-category="${escapeAttr(p.category || 'Central Control')}"
-                  data-name="${escapeAttr((p.searchName || p.name || '').toLowerCase())}"
-                  data-specs="${escapeAttr(JSON.stringify(p.specifications || {}))}"
-                >
-                  <div class="product-art">
-                    <img
-                      src="${formattedSrc}"
-                      loading="lazy"
-                      alt="${escapeAttr(p.name || '')}"
-                    />
-                  </div>
-                  <div class="product-info">
-                    <span class="product-category">${escapeHtml(p.category || 'General')}</span>
-                    <h3>${escapeHtml(p.name || '')}</h3>
-                    <p>${escapeHtml(p.description || '')}</p>
-                    <button
-                      type="button"
-                      class="details-btn"
-                      aria-label="View details for ${escapeAttr(p.name || '')}"
-                      data-product="${escapeAttr(p.name || '')}"
-                    >
-                      Explore product <span>↗</span>
-                    </button>
-                  </div>
-                </article>
-              `;
-            })
-            .join("");
-        }
-
-        if (sublimeList.length > 0 && sublimeContainer) {
-          sublimeContainer.innerHTML = sublimeList
-            .map((p) => {
-              const src = p.imageUrl || p.image || "";
-              const formattedSrc = sanitizeProductImageSrc(src);
-
-              return `
-                <article class="sublime-product">
-                  <div class="sublime-product-tile sublime-tile-small">
-                    <img
-                      src="${formattedSrc}"
-                      alt="${escapeAttr(p.name || '')}"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3>${escapeHtml(p.name || '')}</h3>
-                  <p>${escapeHtml(p.description || '')}</p>
-                  <span>LifeSmart Sublime</span>
-                </article>
-              `;
-            })
-            .join("");
-        }
-      }
-    } catch (err) {
-      console.warn("Could not load dynamic products from Firebase, using static HTML fallback:", err);
-    }
-  }
-
   // --- Image Fallbacks ---
   const createPendingPlaceholder = () => {
     const pending = document.createElement("div");
@@ -106,18 +28,24 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
     return pending;
   };
 
-  document.querySelectorAll(".product-art img").forEach((img) => {
-    const handleErr = () => {
-      if (img.parentNode) {
-        img.replaceWith(createPendingPlaceholder());
+  const bindImageFallbacks = () => {
+    document.querySelectorAll(".product-art img").forEach((img) => {
+      if (img.dataset.fallbackBound) return;
+      img.dataset.fallbackBound = "1";
+      const handleErr = () => {
+        if (img.parentNode) {
+          img.replaceWith(createPendingPlaceholder());
+        }
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        handleErr();
+      } else {
+        img.addEventListener("error", handleErr);
       }
-    };
-    if (img.complete && img.naturalWidth === 0) {
-      handleErr();
-    } else {
-      img.addEventListener("error", handleErr);
-    }
-  });
+    });
+  };
+
+  bindImageFallbacks();
 
   const heroImg = document.querySelector(".hero-device");
   if (heroImg) {
@@ -132,7 +60,7 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
   }
 
   // --- Filtering & Search ---
-  const cards = Array.from(document.querySelectorAll(".product-card"));
+  let cards = Array.from(document.querySelectorAll(".product-card"));
   const chips = Array.from(document.querySelectorAll(".filter-chip"));
   const search = document.getElementById("product-search");
   const resultCount = document.getElementById("result-count");
@@ -142,7 +70,7 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
   const categoryBar = document.querySelector(".category-bar");
   const listHead = document.querySelector(".list-head");
   const sublimeSeries = document.getElementById("sublime-series");
-  const sublimeProducts = document.querySelectorAll(".sublime-product");
+  let sublimeProducts = document.querySelectorAll(".sublime-product");
   const sublimeCategory = "Sublime Series";
   let selectedCategory = "";
   const sectionHeadings = new Map();
@@ -179,7 +107,10 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
     });
   }
 
-  if (productGrid) {
+  const rebuildHeadings = () => {
+    if (!productGrid) return;
+    productGrid.querySelectorAll(".product-section-heading").forEach((el) => el.remove());
+    sectionHeadings.clear();
     const defaultOrder = [
       "Central Control",
       "Lighting",
@@ -204,7 +135,7 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
       if (categoryCards.length > 0) {
         const heading = document.createElement("div");
         heading.className = "product-section-heading";
-        heading.innerHTML = `<h2>${category}</h2><p class="category-description">${categoryDescriptions[category]}</p><p class="category-count"></p>`;
+        heading.innerHTML = `<h2>${category}</h2><p class="category-description">${categoryDescriptions[category] || ""}</p><p class="category-count"></p>`;
         productGrid.appendChild(heading);
         sectionHeadings.set(category, {
           element: heading,
@@ -214,7 +145,8 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
         categoryCards.forEach((card) => productGrid.appendChild(card));
       }
     });
-  }
+  };
+  rebuildHeadings();
 
   function update() {
     const q = (search ? search.value : "").trim().toLowerCase();
@@ -287,6 +219,18 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
     }
   }
 
+  const resetFiltersBtn = document.getElementById("reset-product-filters");
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", () => {
+      selectedCategory = "";
+      if (search) search.value = "";
+      chips.forEach((c) =>
+        c.classList.toggle("active", (c.dataset.category || "") === ""),
+      );
+      update();
+    });
+  }
+
   chips.forEach((btn) => {
     btn.addEventListener("click", () => {
       selectedCategory = btn.dataset.category || "";
@@ -316,6 +260,69 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
 
   update();
 
+  if (productGrid) {
+    import("./firebase-config.js")
+      .then(({ isFirebaseConfigured, getProductsFromDb }) => {
+        if (!isFirebaseConfigured()) return null;
+        return getProductsFromDb();
+      })
+      .then((dbProducts) => {
+        if (!dbProducts || dbProducts.length === 0) return;
+        const standardList = dbProducts.filter((p) => !p.isSublime);
+        const sublimeList = dbProducts.filter((p) => p.isSublime);
+        if (standardList.length > 0) {
+          productGrid.innerHTML = standardList
+            .map((p) => {
+              const src = p.imageUrl || p.image || "";
+              const formattedSrc = sanitizeProductImageSrc(src);
+              return `
+                <article
+                  class="product-card"
+                  data-category="${escapeAttr(p.category || 'Central Control')}"
+                  data-name="${escapeAttr((p.searchName || p.name || '').toLowerCase())}"
+                  data-specs="${escapeAttr(JSON.stringify(p.specifications || {}))}"
+                >
+                  <div class="product-art">
+                    <img src="${formattedSrc}" loading="lazy" alt="${escapeAttr(p.name || '')}" />
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">${escapeHtml(p.category || 'General')}</span>
+                    <h3>${escapeHtml(p.name || '')}</h3>
+                    <p>${escapeHtml(p.description || '')}</p>
+                    <button type="button" class="details-btn" aria-label="View details for ${escapeAttr(p.name || '')}" data-product="${escapeAttr(p.name || '')}">Explore product <span>↗</span></button>
+                  </div>
+                </article>`;
+            })
+            .join("");
+        }
+        if (sublimeList.length > 0 && sublimeContainer) {
+          sublimeContainer.innerHTML = sublimeList
+            .map((p) => {
+              const src = p.imageUrl || p.image || "";
+              const formattedSrc = sanitizeProductImageSrc(src);
+              return `
+                <article class="sublime-product">
+                  <div class="sublime-product-tile sublime-tile-small">
+                    <img src="${formattedSrc}" alt="${escapeAttr(p.name || '')}" loading="lazy" />
+                  </div>
+                  <h3>${escapeHtml(p.name || '')}</h3>
+                  <p>${escapeHtml(p.description || '')}</p>
+                  <span>LifeSmart Sublime</span>
+                </article>`;
+            })
+            .join("");
+        }
+        cards = Array.from(document.querySelectorAll(".product-card"));
+        sublimeProducts = document.querySelectorAll(".sublime-product");
+        bindImageFallbacks();
+        rebuildHeadings();
+        update();
+      })
+      .catch((err) => {
+        console.warn("Could not load dynamic products from Firebase, using static HTML fallback:", err);
+      });
+  }
+
   // --- Details Modal ---
   const modal = document.getElementById("product-modal");
   const modalTitle = document.getElementById("modal-title");
@@ -326,10 +333,11 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
   const modalClose = document.getElementById("modal-close");
 
   if (modal) {
-    document.querySelectorAll(".details-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".product-card");
-        if (!card) return;
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".details-btn");
+      if (!btn) return;
+      const card = btn.closest(".product-card");
+      if (!card) return;
 
         if (modalTitle) {
           const h3 = card.querySelector("h3");
@@ -413,17 +421,17 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
           const combined = (titleText + " " + catText).toLowerCase();
 
           const simulations = [
-            { keywords: ["curtain", "shading", "blind", "shade"], url: "doors-windows.html", label: "Doors & Curtains Demo" },
-            { keywords: ["gate", "barrier"], url: "electric-gate.html", label: "Smart Gate Demo" },
-            { keywords: ["lock", "door", "window"], url: "doors-windows.html", label: "Doors & Windows Demo" },
-            { keywords: ["camera", "doorbell", "intercom", "indoor cam"], url: "video-doorbell.html", label: "Video Doorbell Demo" },
-            { keywords: ["sprinkler", "water", "irrigation"], url: "sprinklers.html", label: "Smart Sprinklers Demo" },
-            { keywords: ["pool"], url: "pool-automation.html", label: "Pool Automation Demo" },
-            { keywords: ["audio", "sound", "speaker", "sonos", "entertainment"], url: "sonos.html", label: "Sonos Audio Demo" },
-            { keywords: ["elderly", "care", "panic", "health"], url: "elderly-safety.html", label: "Elderly Safety Demo" },
-            { keywords: ["energy", "meter", "power", "plug", "energy saving"], url: "energy.html", label: "Energy & Solar Demo" },
-            { keywords: ["security", "sensor", "station", "motion", "smoke", "gas", "leak"], url: "security.html", label: "Security & Alarm Demo" },
-            { keywords: ["nature", "central control", "panel", "switch", "sublime"], url: "doors-windows.html", label: "Interactive Scene Demo" }
+            { keywords: ["curtain", "shading", "blind", "shade"], url: "../doors-windows/", label: "Doors & Curtains Demo" },
+            { keywords: ["gate", "barrier"], url: "../electric-gate/", label: "Smart Gate Demo" },
+            { keywords: ["lock", "door", "window"], url: "../doors-windows/", label: "Doors & Windows Demo" },
+            { keywords: ["camera", "doorbell", "intercom", "indoor cam"], url: "../video-doorbell/", label: "Video Doorbell Demo" },
+            { keywords: ["sprinkler", "water", "irrigation"], url: "../sprinklers/", label: "Smart Sprinklers Demo" },
+            { keywords: ["pool"], url: "../pool-automation/", label: "Pool Automation Demo" },
+            { keywords: ["audio", "sound", "speaker", "sonos", "entertainment"], url: "../sonos/", label: "Sonos Audio Demo" },
+            { keywords: ["elderly", "care", "panic", "health"], url: "../elderly-safety/", label: "Elderly Safety Demo" },
+            { keywords: ["energy", "meter", "power", "plug", "energy saving"], url: "../energy/", label: "Energy & Solar Demo" },
+            { keywords: ["security", "sensor", "station", "motion", "smoke", "gas", "leak"], url: "../security/", label: "Security & Alarm Demo" },
+            { keywords: ["nature", "central control", "panel", "switch", "sublime"], url: "../doors-windows/", label: "Interactive Scene Demo" }
           ];
 
           const match = simulations.find(item => item.keywords.some(kw => combined.includes(kw)));
@@ -439,7 +447,6 @@ import { isFirebaseConfigured, getProductsFromDb } from "./firebase-config.js";
         }
 
         modal.showModal();
-      });
     });
 
     if (modalClose) {

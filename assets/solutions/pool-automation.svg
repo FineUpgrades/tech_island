@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="xMidYMid slice"
+                class="pool43-svg"
+                viewBox="0 0 900 550"
+                role="img"
+                aria-label="Isometric swimming pool with waterfall and two separate pumps"
+              >
+                <defs>
+                  <linearGradient id="p43water">
+                    <stop stop-color="#35b8d5" />
+                    <stop offset="1" stop-color="#075477" />
+                  </linearGradient>
+                  <clipPath id="p43clip">
+                    <path d="M125 294L555 163L768 281L339 414Z" />
+                  </clipPath>
+                </defs>
+                <rect width="900" height="550" fill="#dcebe4" />
+                <path d="M0 340L550 80L900 278V550H0Z" fill="#8eac90" />
+                <path
+                  d="M30 345L555 100L868 288L335 515Z"
+                  fill="#d9cbb6"
+                  stroke="#f4efe5"
+                  stroke-width="11"
+                />
+                <path
+                  d="M108 290L557 146L790 277L339 426Z"
+                  fill="#f4f1e8"
+                  stroke="white"
+                  stroke-width="12"
+                />
+                <path
+                  d="M125 294L555 163L768 281L339 414Z"
+                  fill="url(#p43water)"
+                  stroke="#c9ebeb"
+                  stroke-width="9"
+                />
+                <path d="M339 414L768 281V348L339 482Z" fill="#14627d" />
+                <path d="M125 294L339 414V482L125 355Z" fill="#327d90" />
+                <g clip-path="url(#p43clip)">
+                  <g stroke="#c5eff0" stroke-width="2" opacity=".3">
+                    <path
+                      d="M150 333L598 198M208 372L653 229M269 401L709 262M200 269L423 429M280 246L500 401M365 223L584 378"
+                    />
+                  </g>
+                  <g
+                    class="pool-waves"
+                    stroke="#e9ffff"
+                    stroke-width="4"
+                    fill="none"
+                  >
+                    <path d="M180 322q40-16 78-4t80-4 82-8 80-5" />
+                    <path d="M264 368q40-16 78-4t80-4 82-8 80-5" />
+                  </g>
+                  <g class="pool-rgbw" fill="#6fe7ff">
+                    <circle cx="236" cy="330" r="27" opacity=".75" />
+                    <circle cx="461" cy="267" r="29" opacity=".75" />
+                    <circle cx="659" cy="315" r="29" opacity=".75" />
+                  </g>
+                  <g fill="#e5ffff">
+                    <circle cx="236" cy="330" r="9" />
+                    <circle cx="461" cy="267" r="9" />
+                    <circle cx="659" cy="315" r="9" />
+                  </g>
+                </g>
+                <!-- Raised waterfall wall sits on the rear perimeter coping, not in the middle of the pool. -->
+                <path
+                  d="M300 224L455 173L486 190L332 243Z"
+                  fill="#eee8dc"
+                  stroke="#f8f5ee"
+                  stroke-width="3"
+                />
+                <path d="M332 243L486 190V232L332 285Z" fill="#819b90" />
+                <path d="M300 224L332 243V285L300 266Z" fill="#647f73" />
+                <path
+                  d="M331 244L487 192"
+                  stroke="#d9d1c1"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                />
+                <!-- Four separate water ribbons spill down the rear edge into the pool. -->
+                <g
+                  class="pool-falls"
+                  stroke="#b6f4ff"
+                  stroke-width="9"
+                  stroke-dasharray="17 10"
+                  stroke-linecap="round"
+                >
+                  <path d="M346 244L357 296" />
+                  <path d="M383 232L394 283" />
+                  <path d="M421 219L432 271" />
+                  <path d="M460 207L471 260" />
+                </g>
+                <path
+                  d="M690 399L821 357L888 394L756 441Z"
+                  fill="#e4e0d6"
+                  stroke="#faf7f0"
+                  stroke-width="5"
+                />
+                <path
+                  d="M735 388L695 402L666 386"
+                  stroke="#4e9fae"
+                  stroke-width="8"
+                  fill="none"
+                />
+                <path
+                  d="M827 375L809 339L670 274"
+                  stroke="#65b5c4"
+                  stroke-width="8"
+                  fill="none"
+                />
+                <g>
+                  <rect
+                    x="704"
+                    y="341"
+                    width="67"
+                    height="58"
+                    rx="9"
+                    fill="#718e80"
+                  />
+                  <ellipse cx="738" cy="342" rx="33" ry="12" fill="#bdd0c1" />
+                  <circle cx="785" cy="390" r="17" fill="#284e43" />
+                  <circle cx="785" cy="390" r="9" fill="#80bba0" />
+                </g>
+                <g>
+                  <rect
+                    x="803"
+                    y="342"
+                    width="58"
+                    height="42"
+                    rx="10"
+                    fill="#325a4e"
+                  />
+                  <circle cx="831" cy="362" r="14" fill="#8ec4ac" />
+                </g>
+                <g
+                  font-family="Arial"
+                  font-weight="bold"
+                  fill="white"
+                  font-size="16"
+                >
+                  <rect
+                    x="260"
+                    y="65"
+                    width="209"
+                    height="40"
+                    rx="7"
+                    fill="#173e33"
+                  />
+                  <text x="273" y="90">RGBW POOL LIGHTS</text>
+                  <path
+                    d="M364 105L462 256"
+                    stroke="#173e33"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="530"
+                    y="53"
+                    width="163"
+                    height="40"
+                    rx="7"
+                    fill="#173e33"
+                  />
+                  <text x="543" y="79">WATERFALL</text>
+                  <path d="M614 94L438 212" stroke="#173e33" stroke-width="3" />
+                  <rect
+                    x="665"
+                    y="458"
+                    width="215"
+                    height="38"
+                    rx="7"
+                    fill="#173e33"
+                  />
+                  <text x="678" y="483">FILTER PUMP</text>
+                  <path
+                    d="M745 458L740 401"
+                    stroke="#173e33"
+                    stroke-width="3"
+                  />
+                  <rect
+                    x="647"
+                    y="505"
+                    width="233"
+                    height="39"
+                    rx="7"
+                    fill="#173e33"
+                  />
+                  <text x="660" y="530">WATER FEATURE PUMP</text>
+                  <path
+                    d="M835 504L831 385"
+                    stroke="#173e33"
+                    stroke-width="3"
+                  />
+                </g>
+              </svg>
