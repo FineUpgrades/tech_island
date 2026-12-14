@@ -1,3 +1,11 @@
+/* ==========================================================================
+   Techisland — Products Catalog Page
+   Styles the product catalog hero, category filter chips, Sublime Series
+   showcase, search bar, 4-column product grid, consultation CTA, and the
+   product detail & specifications modal dialog.
+   ========================================================================== */
+
+/* Base reset & page typography */
 html {
   font-family: var(--font-primary);
   scroll-behavior: smooth;
@@ -35,6 +43,7 @@ a {
 .wrap h1 em {
   color: #617656;
 }
+/* Light sage-gradient catalog hero banner */
 .catalog-hero {
   background: linear-gradient(112deg, #f7f8f2 4%, #f0f4ea 64%, #e4eee1 100%);
   padding: 42px 0 36px;
@@ -75,6 +84,7 @@ a {
   margin-right: 8px;
   color: #3e7b50;
 }
+/* Category filter bar & pill-shaped filter chips */
 .catalog-main {
   padding: 28px 0 20px;
 }
@@ -120,6 +130,7 @@ a {
   color: #fff;
   border-color: var(--forest);
 }
+/* Special dark-bronze filter chip for the Sublime Series collection */
 .filter-chip-sublime {
   border-color: #9c7743;
   background: #211b17;
@@ -135,6 +146,7 @@ a {
   font-size: 17px;
   line-height: 1;
 }
+/* Sublime Series luxury showcase banner and 3-column product tiles */
 .sublime-series {
   position: relative;
   overflow: hidden;
@@ -255,6 +267,7 @@ a {
   color: #aa997d;
   line-height: 1.45;
 }
+/* Listing header row with active category description and pill search input */
 .list-head {
   display: flex;
   align-items: center;
@@ -303,6 +316,7 @@ a {
   font-size: 13px;
   color: var(--ink);
 }
+/* 4-column responsive product grid and section headings */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -336,6 +350,7 @@ a {
 .product-section-heading[hidden] {
   display: none;
 }
+/* Individual product card: lifts on hover; hidden cards collapse cleanly */
 .product-card {
   background: #fff;
   border: 1px solid #e6eae3;
@@ -438,6 +453,7 @@ a {
   width: 27px;
   height: 27px;
 }
+/* Empty search/filter state message */
 .empty {
   padding: 55px;
   text-align: center;
@@ -446,6 +462,7 @@ a {
 .empty[hidden] {
   display: none;
 }
+/* Consultation call-to-action banner at the bottom of the catalog */
 .consult {
   background: #eaf1e7;
   padding: 64px 0;
@@ -504,6 +521,7 @@ a {
   max-width: 780px;
   margin: 20px auto 0;
 }
+/* Product detail <dialog> modal with dark blurred backdrop */
 dialog {
   border: 0;
   border-radius: 12px;
@@ -710,8 +728,10 @@ dialog::backdrop {
   border-bottom: none;
 }
 
+/* Tablet/mobile modal breakpoint (<= 768px): stack modal main column above specs sidebar */
 @media (max-width: 768px) {
-  dialog {
+  /* Product detail <dialog> modal with dark blurred backdrop */
+dialog {
     width: min(540px, calc(100% - 24px));
   }
   .modal-inner {
@@ -726,14 +746,17 @@ dialog::backdrop {
     max-height: 220px;
   }
 }
+/* Small desktop/tablet breakpoint (<= 1050px): switch product grid from 4 to 3 columns */
 @media (max-width: 1050px) {
-  .products-grid {
+  /* 4-column responsive product grid and section headings */
+.products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .product-art {
     height: 215px;
   }
 }
+/* Mobile/tablet breakpoint (<= 720px): 2-column product grid and compact Sublime tiles */
 @media (max-width: 720px) {
   .wrap {
     width: calc(100% - 32px);
@@ -741,7 +764,8 @@ dialog::backdrop {
   .catalog-hero {
     padding: 32px 0 26px;
   }
-  .products-grid {
+  /* 4-column responsive product grid and section headings */
+.products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
@@ -758,11 +782,13 @@ dialog::backdrop {
   .product-info p {
     font-size: 11px;
   }
-  .list-head {
+  /* Listing header row with active category description and pill search input */
+.list-head {
     align-items: stretch;
     flex-direction: column;
   }
-  .sublime-series {
+  /* Sublime Series luxury showcase banner and 3-column product tiles */
+.sublime-series {
     padding: 38px 28px 30px;
   }
   .sublime-products {
@@ -792,8 +818,10 @@ dialog::backdrop {
     margin: 0 15px 0 0;
   }
 }
+/* Extra-small mobile breakpoint (<= 420px): single-column product cards */
 @media (max-width: 420px) {
-  .products-grid {
+  /* 4-column responsive product grid and section headings */
+.products-grid {
     grid-template-columns: 1fr;
   }
   .product-art {
@@ -848,6 +876,7 @@ dialog::backdrop {
   border-radius: 0;
   mix-blend-mode: normal;
 }
+/* Individual product card: lifts on hover; hidden cards collapse cleanly */
 .product-card {
   border: 1px solid #e8ece6;
   border-radius: 7px;
@@ -878,6 +907,7 @@ dialog::backdrop {
   background: #fff;
   border-color: #e0e7dc;
 }
+/* Tablet hero/card polish (<= 1000px): fade decorative hero device image into background */
 @media (max-width: 1000px) {
   .hero-device {
     right: -6%;
@@ -885,6 +915,7 @@ dialog::backdrop {
     opacity: 0.24;
   }
 }
+/* Mobile hero/card polish (<= 680px): hide floating hero device image */
 @media (max-width: 680px) {
   .hero-device {
     display: none !important;
@@ -895,6 +926,7 @@ dialog::backdrop {
   }
 }
 
+/* Small mobile header tweak (<= 480px): hide tagline and compact header CTA */
 @media (max-width: 480px) {
   .brand-descriptor {
     display: none !important;
@@ -910,6 +942,7 @@ dialog::backdrop {
   }
 }
 
+/* Accent modal button override using brand lime background */
 .modal-links .modal-btn-accent {
   background: var(--lime);
   color: var(--deep);

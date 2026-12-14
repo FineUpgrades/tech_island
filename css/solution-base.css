@@ -1,6 +1,11 @@
-/* Techisland — Unified Solution Page Design System */
+/* ==========================================================================
+   Techisland — Unified Solution Page Design System
+   Shared styles for all individual smart-home solution pages (hero banners,
+   breadcrumbs, section headings, interactive panels, and keyboard focus).
+   ========================================================================== */
 
 /* 1. Page Header / Hero (matches Smart Spaces & Special Solutions .catalog-hero) */
+/* Dark-green gradient banner at the top of each solution page */
 .hero,
 .care-intro {
   background: linear-gradient(135deg, var(--deep, #102b24) 0%, var(--forest, #173b32) 100%);
@@ -9,6 +14,7 @@
   border-bottom: 1px solid var(--line, #dfe5db);
 }
 
+/* "Back to solutions" breadcrumb link inside the hero banner */
 .solution-breadcrumb {
   display: inline-flex;
   align-items: center;
@@ -21,11 +27,13 @@
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
+/* Breadcrumb hover state: brightens to lime and nudges slightly left */
 .solution-breadcrumb:hover {
   color: var(--lime, #d4e5ae);
   transform: translateX(-2px);
 }
 
+/* Small uppercase eyebrow label ("kicker") shown above section headings */
 .kicker {
   font-size: 11px;
   font-weight: 650;
@@ -35,8 +43,10 @@
   margin: 0 0 8px;
 }
 
+/* Eyebrow label inside dark hero banners uses light lime text for contrast */
 .hero .kicker,
-.care-intro .kicker {
+.care-intro /* Small uppercase eyebrow label ("kicker") shown above section headings */
+.kicker {
   font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.18em;
@@ -45,6 +55,7 @@
   margin: 0 0 8px;
 }
 
+/* Section header row: aligns heading/description on the left and tag on the right */
 .solution-section-head {
   display: flex;
   align-items: flex-end;
@@ -72,6 +83,7 @@
   margin: 0;
 }
 
+/* Pill-shaped badge next to a section heading */
 .solution-tag {
   font-size: 11px;
   font-weight: 650;
@@ -84,6 +96,7 @@
   border-radius: 999px;
 }
 
+/* Hero main title: scales smoothly between mobile and desktop viewports */
 .hero h1,
 .care-intro h1 {
   font-family: var(--font-primary);
@@ -96,6 +109,7 @@
   color: var(--white, #ffffff);
 }
 
+/* Hero introductory paragraph */
 .hero p:not(.kicker),
 .care-intro p:not(.kicker) {
   font-size: 17px;
@@ -106,6 +120,7 @@
 }
 
 /* 2. Consistent Interactive Panel & Card Framing */
+/* Shared border, rounded corners, and subtle shadow for cards and interactive demos */
 .panel,
 .card {
   border-color: var(--line, #dfe5db);
@@ -113,6 +128,7 @@
   box-shadow: var(--shadow-sm, 0 4px 18px rgba(17, 45, 33, 0.08));
 }
 
+/* Shared styling and hover transitions for tab and control buttons */
 .tabs button,
 .controls button,
 .scene-tabs button {
@@ -122,6 +138,7 @@
 }
 
 /* 3. Keyboard Focus Visibility Across All Controls */
+/* High-contrast focus outline for keyboard navigation */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -132,13 +149,15 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
+/* Mobile breakpoint (<= 720px): compact hero padding and slightly smaller intro text */
 @media (max-width: 720px) {
   .hero,
   .care-intro {
     padding: 32px 0 28px;
   }
 
-  .hero p:not(.kicker),
+  /* Hero introductory paragraph */
+.hero p:not(.kicker),
   .care-intro p:not(.kicker) {
     font-size: 15px;
     line-height: 1.65;

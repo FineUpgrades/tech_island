@@ -1,3 +1,12 @@
+/* ==========================================================================
+   Techisland — Elderly Safety & Assisted Living Solution Page
+   Styles the base solution layout, animated SVG scene states, and the
+   interactive elderly-care demos (.elderly-experience and .care-main:
+   fall/panic alerts, bedside remote overlay, AC airflow, and curtain/day-night
+   lighting scenes).
+   ========================================================================== */
+
+/* Base reset & page typography */
 * {
   box-sizing: border-box;
 }
@@ -44,6 +53,7 @@ textarea {
   margin: auto;
 }
 
+/* Hero banner at the top of the solution page */
 .hero {
   background: linear-gradient(
     120deg,
@@ -220,6 +230,7 @@ textarea {
   font-size: 11px;
   color: var(--muted, #65736b);
 }
+/* Tablet/mobile breakpoint (<= 850px): stack cards and demo columns vertically */
 @media (max-width: 850px) {
   .grid,
   .cards {
@@ -319,12 +330,14 @@ textarea {
 .cage-door {
   transition: transform 1.2s ease;
 }
+/* Accessibility: disable SVG scene animations when user prefers reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .solution-svg * {
     animation: none !important;
   }
 }
 
+/* Page-level CSS custom properties (typography and brand color tokens) */
 :root {
   --font-primary:
     "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -338,6 +351,7 @@ textarea {
   --line: #dfe5db;
 }
 
+/* Recognizable SVG scene overlay: fades state layers (.on0-.on3) based on data-state */
 .visual {
   background: #e6eee9 !important;
   position: relative !important;
@@ -405,12 +419,14 @@ textarea {
 .visual p {
   font-size: 14px !important;
 }
+/* Accessibility: disable recognizable-overlay animations for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .recognizable * {
     animation: none !important;
   }
 }
 
+/* Initial Elderly Experience interactive section (.elderly-experience): tabs, room SVG, and bedside remote */
 .elderly-experience {
   padding: 52px 0;
   background: #f8f8f2;
@@ -589,12 +605,14 @@ textarea {
 #e-scene.open-curtains #curtains {
   opacity: 0.15;
 }
+/* Tablet breakpoint (<= 920px): stack room SVG and remote controls vertically */
 @media (max-width: 920px) {
   .e-grid,
   .e-remote-controls {
     grid-template-columns: 1fr;
   }
 }
+/* Mobile breakpoint (<= 540px): full-width scenario tabs and 2-column remote buttons */
 @media (max-width: 540px) {
   .e-tabs button {
     width: 100%;
@@ -610,6 +628,7 @@ textarea {
   }
 }
 
+/* Panic button interaction & pulsing alert ring */
 .panic-interaction {
   margin: 18px 0 5px;
 }
@@ -661,6 +680,7 @@ textarea {
   }
 }
 
+/* Fixed-height device status grid so cards don't jump when states change */
 #e-devices {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -721,8 +741,10 @@ textarea {
   align-items: center !important;
   box-sizing: border-box !important;
 }
+/* Extra-small mobile breakpoint (<= 460px): taller device cards for wrapped text */
 @media (max-width: 460px) {
-  #e-devices {
+  /* Fixed-height device status grid so cards don't jump when states change */
+#e-devices {
     grid-auto-rows: 100px !important;
   }
   #e-devices .e-device {
@@ -758,6 +780,7 @@ textarea {
   }
 }
 
+/* Unified Care Main interactive layout (.care-main): room SVG, live status rows, and floating fall/door hints */
 .care-intro {
   padding: 45px 0 30px;
   background: #f8f8f2;
@@ -1045,6 +1068,7 @@ textarea {
     stroke-width: 14;
   }
 }
+/* Tablet breakpoint (<= 1000px): stack room view above side control panel */
 @media (max-width: 1000px) {
   .care-layout {
     grid-template-columns: 1fr;
@@ -1058,7 +1082,8 @@ textarea {
   }
 }
 @media (max-width: 650px) {
-  .care-intro {
+  /* Unified Care Main interactive layout (.care-main): room SVG, live status rows, and floating fall/door hints */
+.care-intro {
     padding: 30px 0;
   }
   .care-feature-row {
@@ -1116,6 +1141,7 @@ textarea {
 .care-room {
   position: relative;
 }
+/* Floating bedside remote overlay positioned inside the room illustration */
 .room-remote-overlay {
   position: absolute;
   z-index: 6;
@@ -1223,6 +1249,7 @@ textarea {
   }
 }
 
+/* Bedroom AC airflow & louver tilt animations when .is-on is active */
 #bedroom-ac {
   pointer-events: none;
 }
@@ -1253,6 +1280,7 @@ textarea {
     opacity: 0.95;
   }
 }
+/* Accessibility: disable AC airflow animation when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   #bedroom-ac.is-on #ac-airflow {
     animation: none;
@@ -1323,6 +1351,7 @@ textarea {
   }
 }
 
+/* Sliding curtain panel transforms for open/closed curtain scenes */
 #e-scene #curtains {
   opacity: 1 !important;
 }
@@ -1335,6 +1364,7 @@ textarea {
 #e-scene.open-curtains .curtain-panel-right {
   transform: translateX(36px);
 }
+/* Accessibility: disable curtain slide transition when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   #e-scene .curtain-panel {
     transition: none;

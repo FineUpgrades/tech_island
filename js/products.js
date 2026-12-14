@@ -1,3 +1,12 @@
+/**
+ * products.js (ES Module-compatible script)
+ * Powers the Products catalog page:
+ * 1. Image fallback handling ("Image coming soon" placeholder on broken images)
+ * 2. Category chip filtering, live keyword search, and dynamic section headings
+ * 3. Optional background hydration from Cloud Firestore (`firebase-config.js`)
+ * 4. Product Details modal (`#product-modal`) with technical specifications and
+ *    contextual links to matching live simulation demos
+ */
 "use strict";
 
 (() => {
@@ -5,6 +14,7 @@
   const productGrid = document.getElementById("product-grid");
   const sublimeContainer = document.querySelector(".sublime-products");
 
+  // Validates/normalizes image URLs (allows http/https, base64 data URIs, or safe relative paths)
   function sanitizeProductImageSrc(src) {
     if (!src || typeof src !== "string") return "../assets/logo.png";
     const trimmed = src.trim();
@@ -21,6 +31,7 @@
   }
 
   // --- Image Fallbacks ---
+  // Creates a placeholder box when a product image fails to load
   const createPendingPlaceholder = () => {
     const pending = document.createElement("div");
     pending.className = "image-pending";
@@ -28,6 +39,7 @@
     return pending;
   };
 
+  // Attaches one-time error handlers to all `.product-art img` elements
   const bindImageFallbacks = () => {
     document.querySelectorAll(".product-art img").forEach((img) => {
       if (img.dataset.fallbackBound) return;
@@ -60,6 +72,7 @@
   }
 
   // --- Filtering & Search ---
+  // Track card elements, search/filter controls, and section headings by category
   let cards = Array.from(document.querySelectorAll(".product-card"));
   const chips = Array.from(document.querySelectorAll(".filter-chip"));
   const search = document.getElementById("product-search");
@@ -107,6 +120,7 @@
     });
   }
 
+  // Re-groups `.product-card` elements under category section headings in `defaultOrder` + custom categories
   const rebuildHeadings = () => {
     if (!productGrid) return;
     productGrid.querySelectorAll(".product-section-heading").forEach((el) => el.remove());
@@ -148,6 +162,7 @@
   };
   rebuildHeadings();
 
+  // Filters both standard and Sublime product cards by selected category and search text, then updates counts
   function update() {
     const q = (search ? search.value : "").trim().toLowerCase();
     let count = 0;
@@ -260,6 +275,7 @@
 
   update();
 
+  // Background hydration: if Firebase is configured and has products, replace static HTML cards with Firestore data
   if (productGrid) {
     import("./firebase-config.js")
       .then(({ isFirebaseConfigured, getProductsFromDb }) => {
@@ -324,6 +340,7 @@
   }
 
   // --- Details Modal ---
+  // Opens `#product-modal` when any `.details-btn` is clicked, showing specs and a matching live simulation link
   const modal = document.getElementById("product-modal");
   const modalTitle = document.getElementById("modal-title");
   const modalCat = document.getElementById("modal-cat");
@@ -458,7 +475,7 @@
     });
   }
 
-  // Helper Sanitizers
+  // Helper Sanitizers: prevent XSS when injecting dynamic text/attributes into HTML strings
   function escapeHtml(str) {
     if (!str) return "";
     return str

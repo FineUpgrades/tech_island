@@ -1,3 +1,11 @@
+/**
+ * admin.js (ES Module)
+ * Powers the Tech Island Admin Dashboard (`admin/index.html`):
+ * - Firebase Auth login/logout & auth-state template mounting
+ * - Product catalog table with search, category filter, and summary stats
+ * - Add/Edit product modal with client-side image compression and dynamic specs builder
+ * - Delete confirmation modal and one-click JSON-to-Firestore product seeder
+ */
 // Tech Island Admin Dashboard Logic
 // 100% Free Spark Plan Compatible (No Blaze Plan or Credit Card Required)
 
@@ -565,6 +573,7 @@ import {
       .replace(/>/g, "&gt;");
   }
 
+  // Format Firebase Auth error codes into user-friendly messages
   function formatAuthError(msg) {
     if (msg.includes("invalid-credential") || msg.includes("wrong-password") || msg.includes("user-not-found")) {
       return "Incorrect email or password. Please verify your credentials.";
@@ -575,6 +584,7 @@ import {
     return msg;
   }
 
+  // Display a temporary toast notification in `#toast-container` (auto-dismisses after 3.5s)
   function showToast(message, type = "info") {
     if (!toastContainer) return;
     const toast = document.createElement("div");

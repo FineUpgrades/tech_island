@@ -1,5 +1,11 @@
+/**
+ * special-solutions.js
+ * Powers the Special Solutions catalog page: category filter chips, live
+ * keyword search across solution cards, result counter, and empty-state reset.
+ */
 "use strict";
 
+// Initializes filtering and search for the `#solutions-grid` catalog
 function initSpecialSolutionsCatalog() {
   const cards = Array.from(document.querySelectorAll("#solutions-grid .card"));
   const chips = Array.from(document.querySelectorAll(".category-bar .filter-chip"));
@@ -10,10 +16,13 @@ function initSpecialSolutionsCatalog() {
   const noResults = document.getElementById("no-results");
   const resetBtn = document.getElementById("reset-filter-btn");
 
+  // Bail out early if this page has no solution cards
   if (!cards.length) return;
 
+  // Currently selected category/domain filter chip ("all" shows everything)
   let activeFilter = "all";
 
+  // Headings and descriptions displayed above the grid for each filter chip
   const categoryMeta = {
     all: {
       title: "All Specialized Solutions",
@@ -52,6 +61,7 @@ function initSpecialSolutionsCatalog() {
     }
   };
 
+  // Filters cards by both `activeFilter` and search query, then updates count, headings, and empty state
   function update() {
     const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
     let visibleCount = 0;
@@ -152,6 +162,7 @@ function initSpecialSolutionsCatalog() {
   update();
 }
 
+// Run initialization once the DOM is ready (or immediately if already parsed)
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initSpecialSolutionsCatalog);
 } else {
