@@ -324,7 +324,7 @@ em {
 .hero-content {
   position: relative;
   z-index: 1;
-  padding-top: 56px;
+  padding-top: 64px;
   padding-bottom: 64px;
   pointer-events: none;
 }
@@ -345,11 +345,11 @@ em {
 }
 .hero h1 {
   font-family: var(--font-primary);
-  font-size: clamp(63px, 7.25vw, 105px);
+  font-size: clamp(64px, 7.25vw, 96px);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.035em;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 .hero h1 em {
   color: #d3dfb7;
