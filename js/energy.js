@@ -1,10 +1,39 @@
+// (Section 2: Lead Inquiry Modal)
+//
+//
+//
+//
+//
+//
+//
+// */
+
+
+
+
+
+// (Section 2: Lead Inquiry Modal)
+
+//
+
+/**
+ * energy.js
+ * Controls the interactive Hybrid Solar, Home Battery, EV V2L & Generator
+ * energy-flow simulator (`#ev-diagram`) and the lead-capture modal.
+ */
+
+/* ============================================================================
+ * SECTION 1: Interactive Energy Flow Simulator (`#ev-diagram`)
+ * ============================================================================ */
 (() => {
         const $ = (id) => document.getElementById(id),
           v = $("ev-diagram");
         if (!v) return;
+        // Simulator state: `outage` (grid down?), `source` ("ev" | "generator"), `active` (backup recharging active?)
         let outage = false,
           source = "ev",
           active = false;
+        // Computes current operating mode ("solar", "outage", "ev", "generator") and updates SVG classes, labels, battery bar, and button states
         function draw() {
           if (!outage) active = false;
           const mode = !outage ? "solar" : active ? source : "outage";
@@ -88,6 +117,7 @@
             String(source === "generator"),
           );
         }
+        // Control button listeners: switch between normal solar, grid outage, and EV/generator backup
         $("ev-normal").onclick = () => {
           outage = false;
           active = false;
@@ -129,6 +159,42 @@
         draw();
       })();
 
+// (Section 2: Lead Inquiry Modal)
+//
+//
+//
+//
+//
+//
+//
+// */
+
+
+
+
+
+// (Section 2: Lead Inquiry Modal)
+
+//
+
+// (Section 2: Lead Inquiry Modal)
+//
+//
+//
+//
+//
+//
+//
+//
+/* ============================================================================
+ * SECTION 2: Special Solution Lead Inquiry Modal (`#ti-lead-modal`)
+ * - Opens when `[data-ti-want]` is clicked and displays the current solution name.
+ * - Handles closing via `.ti-close`, backdrop click, or Escape key, plus Tab
+ *   focus trapping inside the modal.
+ * - On `#ti-lead-form` submit, validates fields, formats an inquiry summary into
+ *   `inquiry`, reveals `#ti-lead-copy`, and opens a `mailto:` draft.
+ * - `#ti-lead-copy` copies the formatted inquiry text to the clipboard.
+ * ============================================================================ */
 (() => {
         const modal = document.getElementById("ti-lead-modal"),
           form = document.getElementById("ti-lead-form"),

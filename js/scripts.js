@@ -1,3 +1,14 @@
+/**
+ * scripts.js
+ * Powers the Techisland homepage (`index.html`):
+ * 1. Public configuration (`window.TECHISLAND_CONFIG`)
+ * 2. Header scroll state, mobile menu drawer, and smooth back-to-top scrolling
+ * 3. Interactive Smart Room Scene simulator (5 scenes × 3 rooms, SVG animations,
+ *    and live device telemetry cards)
+ * 4. Internet-outage local-control toggle demo (`#internet-toggle`)
+ * 5. Accessible native `<dialog>` modals (Privacy, Scene Details, Service Details)
+ * 6. Local consultation brief builder, mailto draft, clipboard copy, and `.txt` download
+ */
 /** Public configuration. Never put API keys, access codes or private project data here. */
       window.TECHISLAND_CONFIG = Object.freeze({
         inquiryEmail: "info@lifesmartph.com",
@@ -10,6 +21,7 @@
 "use strict";
       /* Small, accessible interactions. No framework, analytics, cookies or server submission. */
       (() => {
+        // Validate configured inquiry email; fall back to default if invalid
         const config = window.TECHISLAND_CONFIG || {};
         const recipient = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
           config.inquiryEmail || "",
@@ -24,6 +36,7 @@
 
         // All inserted SVG names and marketing content below are trusted static constants.
         // Visitor-provided values are handled only with textContent or URL encoding.
+        // Mobile menu drawer state & event listeners (click, link click, outside click, Escape, resize)
         const header = $(".site-header");
         const menu = $("#main-nav");
         const menuToggle = $(".menu-toggle");
@@ -322,6 +335,7 @@
             ],
           },
         };
+        // Interactive room console DOM references, state variables, and math/color helpers
         const stage = $("#room-stage");
         const roomConsole = $("#room-console");
         const tabs = $$('.scene-tabs [role="tab"]');
@@ -349,6 +363,7 @@
             ? 4 * value * value * value
             : 1 - Math.pow(-2 * value + 2, 3) / 2;
 
+        // Returns the target device/lighting values for a given scene and room (applying room-specific overrides)
         function sceneTarget(key, room) {
           const next = { ...scenes[key].visual };
           if (room === "living") {
@@ -411,6 +426,7 @@
           return next;
         }
 
+        // Rebuilds the clickable device status cards below the room illustration whenever the room changes
         function buildDeviceCards() {
           const container = $("#scene-states");
           container.replaceChildren();
@@ -456,6 +472,7 @@
           });
         }
 
+        // Applies current `state` values to CSS custom properties and SVG element transforms
         function renderIllustration() {
           const s = state;
           const daylight =
@@ -521,6 +538,7 @@
           );
         }
 
+        // Computes human-readable status text, color, and progress bar level for one device key
         function deviceStatus(key, moving) {
           const amount = state[key];
           const changing = moving && Math.abs(amount - target[key]) > 0.006;
@@ -639,6 +657,7 @@
           return response;
         }
 
+        // Updates all device status cards in `#scene-states` with current telemetry
         function renderDeviceStatuses(moving) {
           deviceNodes.forEach((nodes, key) => {
             const data = deviceStatus(key, moving);
@@ -651,6 +670,7 @@
           });
         }
 
+        // Updates the scene title, description, time badge, story points, and synced modal copy for the active room & scene
         function renderSceneCopy() {
           const scene = scenes[sceneKey];
           $("#scene-panel").setAttribute(
@@ -759,6 +779,7 @@
           );
         }
 
+        // Updates the "Setting the scene…" / "scene ready" indicator and `aria-busy` state
         function updateTransitionLabel(moving) {
           const label = $("#room-transition-label");
           label.replaceChildren();
@@ -776,6 +797,7 @@
           roomConsole.setAttribute("aria-busy", String(moving));
         }
 
+        // Snaps `state` to `target`, renders final SVG/cards/progress, and announces readiness to screen readers
         function finishScene() {
           state = { ...target };
           renderIllustration();
@@ -792,12 +814,14 @@
             `${scenes[sceneKey].name} scene ready. ${rooms[roomKey].name}. ${statuses}.`;
         }
 
+        // Cancels any active `requestAnimationFrame` scene transition loop
         function cancelSceneAnimation() {
           currentRun += 1;
           if (frameRequest) window.cancelAnimationFrame(frameRequest);
           frameRequest = 0;
         }
 
+        // Smoothly interpolates `state` toward `target` over staggered per-device timings (or finishes immediately if reduced-motion)
         function animateScene() {
           cancelSceneAnimation();
           if (
@@ -862,6 +886,7 @@
           frameRequest = window.requestAnimationFrame(tick);
         }
 
+        // Switches the active scene tab and animates the room to the new scene's target state
         const setScene = (key) => {
           if (!scenes[key]) return;
           sceneKey = key;
@@ -874,6 +899,7 @@
           renderSceneCopy();
           animateScene();
         };
+        // Switches the active room (Living, Bedroom, Kitchen), rebuilds device cards, and updates the scene immediately
         const setRoom = (key) => {
           if (!rooms[key]) return;
           cancelSceneAnimation();
@@ -889,6 +915,7 @@
           renderSceneCopy();
           finishScene();
         };
+        // Wire scene tabs (click + Left/Right/Home/End keyboard navigation) and room selector buttons
         tabs.forEach((tab, index) => {
           tab.addEventListener("click", () => setScene(tab.dataset.scene));
           tab.addEventListener("keydown", (event) => {
@@ -992,6 +1019,7 @@
           });
         }
 
+        // Service detail definitions shown when clicking any `[data-service]` card
         const services = {
           design: {
             title: "Design first. Smart by intention.",
@@ -1154,6 +1182,7 @@
             demoLabel: "Explore Smart Gate & Access Simulation →",
           },
         };
+        // Populate and open `#service-dialog` when a service card is clicked
         let selectedService;
         $$("[data-service]").forEach((button) =>
           button.addEventListener("click", () => {
@@ -1254,6 +1283,7 @@
             $(`#${id}`).setCustomValidity(""),
           ),
         );
+        // Copy brief to clipboard (falling back to text selection if Clipboard API is unavailable)
         $("#brief-copy").addEventListener("click", async () => {
           try {
             if (!navigator.clipboard?.writeText)
@@ -1271,6 +1301,7 @@
               "Automatic copying is unavailable here. The brief is selected; use your device’s Copy command, or save a copy.";
           }
         });
+        // Download the consultation brief as a UTF-8 `.txt` file with BOM
         $("#brief-download").addEventListener("click", () => {
           if (!currentBrief) return;
           const blob = new Blob(["\uFEFF", currentBrief], {
@@ -1287,6 +1318,7 @@
           $("#brief-status").textContent =
             "A text-file download was requested. Check your device’s downloads or save prompt. Nothing has been sent.";
         });
+        // Populate dynamic inquiry email links/text and footer copyright year
         $$(".inquiry-email").forEach((link) => {
           link.textContent = recipient;
           link.href = `mailto:${recipient}`;

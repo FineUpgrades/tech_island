@@ -1,10 +1,21 @@
+/**
+ * doors-windows.js
+ * Controls the interactive Motorized High Windows & Climate Ventilation simulator
+ * and the "I Want This Solution" lead-capture modal on the Doors & Windows page.
+ */
+
+/* ============================================================================
+ * SECTION 1: Interactive High-Window Ventilation Simulator (`#dw54-window`)
+ * ============================================================================ */
 (() => {
         const $ = (id) => document.getElementById(id);
         if (!$("dw54-window")) return;
+        // State: `hot` (warm indoor air), `rain` (outdoor rain sensor), `ac` (AC running), `manual` ("open" | "close" | null)
         let hot = false,
           rain = false,
           ac = false,
           manual = null;
+        // Computes whether the window should be open (rain and AC always override to closed) and updates all UI elements
         function render() {
           const open =
             !rain && !ac && (manual === "open" || (manual === null && hot));
@@ -48,19 +59,23 @@
                 ? "Warm air rises and the upper window opens to release it."
                 : "The high window is closed. Use the controls to explore the automation.";
         }
+        // Toggle hot-air sensor (clears manual override so auto ventilation can respond)
         $("dw54-hot").onclick = () => {
           hot = !hot;
           manual = null;
           render();
         };
+        // Toggle outdoor rain sensor (forces window closed when raining)
         $("dw54-rain-btn").onclick = () => {
           rain = !rain;
           render();
         };
+        // Toggle air conditioner state (forces window closed when AC is on)
         $("dw54-ac-btn").onclick = () => {
           ac = !ac;
           render();
         };
+        // Reset all sensors and manual overrides back to standby
         $("dw54-clear").onclick = () => {
           hot = false;
           rain = false;
@@ -68,6 +83,7 @@
           manual = null;
           render();
         };
+        // Manual open / close buttons (still subject to rain and AC safety overrides)
         $("dw54-open").onclick = () => {
           manual = "open";
           render();
@@ -79,7 +95,25 @@
         render();
       })();
 
+/**
+ * doors-windows.js
+ * Controls the interactive Motorized High Windows & Climate Ventilation simulator
+ * and the "I Want This Solution" lead-capture modal on the Doors & Windows page.
+ */
+
+/* ============================================================================
+ * SECTION 1: Interactive High-Window Ventilation Simulator (`#dw54-window`)
+ * ============================================================================ */
 (() => {
+/* ============================================================================
+ * SECTION 2: Special Solution Lead Inquiry Modal (`#ti-lead-modal`)
+ * - Opens when `[data-ti-want]` is clicked and displays the current solution name.
+ * - Handles closing via `.ti-close`, backdrop click, or Escape key, plus Tab
+ *   focus trapping inside the modal.
+ * - On `#ti-lead-form` submit, validates fields, formats an inquiry summary into
+ *   `inquiry`, reveals `#ti-lead-copy`, and opens a `mailto:` draft.
+ * - `#ti-lead-copy` copies the formatted inquiry text to the clipboard.
+ * ============================================================================ */
         const modal = document.getElementById("ti-lead-modal"),
           form = document.getElementById("ti-lead-form"),
           open = document.querySelector("[data-ti-want]");

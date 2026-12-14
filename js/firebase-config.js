@@ -1,3 +1,9 @@
+/**
+ * firebase-config.js (ES Module)
+ * Initializes Firebase App, Authentication, and Cloud Firestore for Tech Island,
+ * and exports helper functions for admin login, client-side image compression,
+ * and CRUD operations on the `products` Firestore collection.
+ */
 // Firebase Configuration and Service Integration for Tech Island
 // 100% Free Spark Plan Compatible (No Blaze Plan or Credit Card Required)
 // Uses Firebase Auth + Cloud Firestore. Images are optimized and stored directly in Firestore.
@@ -117,6 +123,7 @@ export async function compressImageToDataUrl(file, maxWidth = 800, maxHeight = 8
 // 3. AUTHENTICATION HELPERS
 // ============================================================================
 
+// Sign in an admin user with email and password via Firebase Auth
 export async function loginAdmin(email, password) {
   if (!isFirebaseConfigured() || !auth) {
     throw new Error("Firebase is not configured yet. Please update js/firebase-config.js.");
@@ -124,11 +131,13 @@ export async function loginAdmin(email, password) {
   return await signInWithEmailAndPassword(auth, email, password);
 }
 
+// Sign out the currently authenticated admin user
 export async function logoutAdmin() {
   if (!auth) return;
   return await signOut(auth);
 }
 
+// Subscribe to Firebase Auth state changes (invokes callback with user or null)
 export function onAdminAuthChange(callback) {
   if (!isFirebaseConfigured() || !auth) {
     callback(null);
@@ -141,8 +150,10 @@ export function onAdminAuthChange(callback) {
 // 4. FIRESTORE DATABASE HELPERS (PRODUCTS)
 // ============================================================================
 
+// Firestore collection name storing product documents
 const COLLECTION_NAME = "products";
 
+// Fetch all products ordered newest-first, falling back to an unordered query if needed
 export async function getProductsFromDb() {
   if (!isFirebaseConfigured() || !db) {
     return null;
@@ -164,6 +175,7 @@ export async function getProductsFromDb() {
   }
 }
 
+// Create a new product document in Firestore and return its generated document ID
 export async function addProductToDb({ name, category, description, imageUrl, specifications = {}, isSublime = false }) {
   if (!isFirebaseConfigured() || !db) {
     throw new Error("Firestore is not configured.");
@@ -182,6 +194,7 @@ export async function addProductToDb({ name, category, description, imageUrl, sp
   return docRef.id;
 }
 
+// Update an existing product document by ID and refresh its `updatedAt` timestamp
 export async function updateProductInDb(id, updates) {
   if (!isFirebaseConfigured() || !db) {
     throw new Error("Firestore is not configured.");
@@ -193,6 +206,7 @@ export async function updateProductInDb(id, updates) {
   });
 }
 
+// Permanently delete a product document from Firestore by ID
 export async function deleteProductFromDb(id) {
   if (!isFirebaseConfigured() || !db) {
     throw new Error("Firestore is not configured.");
@@ -200,6 +214,7 @@ export async function deleteProductFromDb(id) {
   await deleteDoc(doc(db, COLLECTION_NAME, id));
 }
 
+// Bulk-insert an initial array of products into Firestore, reporting progress via callback
 export async function seedInitialProducts(productsArray, progressCallback) {
   if (!isFirebaseConfigured() || !db) {
     throw new Error("Firestore is not configured.");

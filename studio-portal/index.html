@@ -1,5 +1,7 @@
 <!doctype html>
+<!-- Tech Island Management Portal: internal admin dashboard for managing products in Firebase (hidden from search engines) -->
 <html lang="en">
+  <!-- Document head: sets character encoding, mobile viewport, noindex privacy tag, title, favicon, and admin stylesheet -->
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,6 +33,7 @@
       </div>
     </header>
 
+    <!-- Main Page Content: holds the Firebase warning banner, admin sign-in form, and authenticated dashboard mount point -->
     <main class="admin-container">
       <!-- Firebase Not Configured Warning -->
       <div id="config-warning" class="banner banner-warning" style="display: none;">
@@ -309,6 +312,7 @@
     <!-- Toast Notifications -->
     <div id="toast-container" class="toast-container"></div>
 
+    <!-- Page Scripts: loads product specification presets and the Firebase-powered admin portal module -->
     <script src="../js/product-specifications.js"></script>
     <script type="module" src="../js/admin.js"></script>
   </body>

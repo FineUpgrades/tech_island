@@ -1,5 +1,10 @@
-/* Techisland - Smart Spaces */
+/* ==========================================================================
+   Techisland — Smart Spaces Catalog Page
+   Styles the Smart Spaces landing/catalog page: dark-green hero banner,
+   2-column space showcase cards, consultation CTA, modal form, and footer.
+   ========================================================================== */
 
+/* Base reset & page typography */
 * {
   box-sizing: border-box;
 }
@@ -25,6 +30,7 @@ textarea {
   font-family: inherit;
 }
 
+/* Centered page container */
 .wrap {
   width: min(var(--max, 1260px), calc(100% - 64px));
   margin-inline: auto;
@@ -34,13 +40,15 @@ textarea {
   color: #c2d4a1;
 }
 
+/* Dark-green hero banner with checkmark metadata row */
 .catalog-hero {
   background: linear-gradient(135deg, var(--deep) 0%, var(--forest) 100%);
   padding: 42px 0 36px;
   border-bottom: 1px solid var(--line);
 }
 
-.catalog-hero .wrap {
+.catalog-hero /* Centered page container */
+.wrap {
   position: relative;
   z-index: 2;
 }
@@ -91,7 +99,7 @@ textarea {
   color: #3e7b50;
 }
 
-/* Intro Section */
+/* Intro Section — explains the smart space categories below */
 .intro {
   padding: 64px 0 16px;
 }
@@ -123,7 +131,7 @@ textarea {
   margin: 0;
 }
 
-/* Grid & Cards - 2 Columns on desktop, organized & neat */
+/* Grid & Cards - 2 Columns on desktop, organized & neat; lifts slightly on hover */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -209,7 +217,7 @@ textarea {
   letter-spacing: 0.02em;
 }
 
-/* Action Buttons */
+/* Action Buttons — secondary link ("Explore") and primary forest button ("Inquire") */
 .actions {
   display: flex;
   gap: 10px;
@@ -260,14 +268,15 @@ textarea {
   border-color: #255848;
 }
 
-/* Contact / Consultation Section */
+/* Contact / Consultation Section — light-green banner at bottom of catalog */
 .contact {
   background: #eaf1e7;
   padding: 64px 0;
   text-align: center;
 }
 
-.contact .wrap {
+.contact /* Centered page container */
+.wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -327,7 +336,7 @@ textarea {
   padding: 16px;
 }
 
-/* Modal Dialog */
+/* Modal Dialog — native <dialog> overlay with blurred backdrop and form fields */
 .modal {
   border: none;
   border-radius: 8px;
@@ -439,7 +448,7 @@ textarea {
   margin-top: 10px;
 }
 
-/* Footer */
+/* Footer — dark-green bottom bar */
 .footer {
   background: #0a2922;
   color: #dce8df;
@@ -448,6 +457,7 @@ textarea {
 }
 
 /* Responsive Media Queries */
+/* Tablet breakpoint (<= 900px): switch 2-column grid to 1 column and shorten card images */
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
@@ -458,17 +468,22 @@ textarea {
   }
 }
 
+/* Small tablet breakpoint (<= 720px): narrower container gutters and hero padding */
 @media (max-width: 720px) {
-  .wrap {
+  /* Centered page container */
+.wrap {
     width: calc(100% - 32px);
   }
-  .catalog-hero {
+  /* Dark-green hero banner with checkmark metadata row */
+.catalog-hero {
     padding: 34px 0 28px;
   }
 }
 
+/* Mobile breakpoint (<= 600px): compact typography and full-width stacked action buttons */
 @media (max-width: 600px) {
-  .catalog-hero {
+  /* Dark-green hero banner with checkmark metadata row */
+.catalog-hero {
     padding: 38px 0 32px;
   }
   .catalog-hero .catalog-hero-meta {

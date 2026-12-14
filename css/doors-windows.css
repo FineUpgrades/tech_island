@@ -1,3 +1,10 @@
+/* ==========================================================================
+   Techisland — Smart Doors & Windows Automation Solution Page
+   Styles the base solution page layout, animated SVG scene states, and the
+   interactive window/ventilation & rain-sensor demos (.dw-demo and .dw54).
+   ========================================================================== */
+
+/* Base reset & page typography */
 * {
         box-sizing: border-box;
       }
@@ -28,6 +35,7 @@
       
       
       
+/* Hero banner at the top of the solution page */
       .hero {
         background: linear-gradient(120deg, var(--deep, #102b24), var(--forest, #173b32));
         color: #fff;
@@ -200,6 +208,7 @@
         font-size: 11px;
         color: var(--muted, #65736b);
       }
+/* Tablet/mobile breakpoint (<= 850px): stack cards and demo columns vertically */
       @media (max-width: 850px) {
         
         .grid,
@@ -208,6 +217,7 @@
         }
       }
 
+/* Shared SVG scene animation layer (replaces static photo with animated SVG) */
 .solution-photo {
         display: none !important;
       }
@@ -300,12 +310,14 @@
       .cage-door {
         transition: transform 1.2s ease;
       }
+/* Accessibility: disable SVG animations when user prefers reduced motion */
       @media (prefers-reduced-motion: reduce) {
         .solution-svg * {
           animation: none !important;
         }
       }
 
+/* Page-level CSS custom properties (typography and brand color tokens) */
 :root {
         --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         --serif: var(--font-primary);
@@ -317,6 +329,7 @@
         --line: #dfe5db;
       }
 
+/* Early Doors & Windows SVG demo (.dw-demo): window tilt, hot-air, and rain animations */
 .dw-demo {
         padding: 36px 0 64px;
         background: #f8f8f2;
@@ -468,6 +481,7 @@
         color: #758579;
         margin-top: 19px;
       }
+/* Window-opening skew transform and rain/airflow keyframe animations */
       #dw-window-leaf {
         transition: transform 0.8s ease;
       }
@@ -500,6 +514,7 @@
           transform: translateY(14px);
         }
       }
+/* Tablet/mobile breakpoint (<= 850px): stack .dw-demo grid and intro header */
       @media (max-width: 850px) {
         .dw-grid {
           grid-template-columns: 1fr;
@@ -508,6 +523,7 @@
           display: block;
         }
       }
+/* Mobile breakpoint (<= 480px): narrower container gutters and smaller button text */
       @media (max-width: 480px) {
         .dw-demo .wrap {
           width: calc(100% - 28px);
@@ -516,6 +532,7 @@
           font-size: 11px;
         }
       }
+/* Accessibility: disable .dw-demo airflow and rain animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #dw-scene.open #dw-hot-air path,
         #dw-scene.raining #dw-rain {
@@ -523,6 +540,7 @@
         }
       }
 
+/* Updated Doors & Windows interactive demo (.dw54): photo/SVG stage, live status cards, and manual overrides */
 .dw54 {
         background: #f8f8f2;
         padding: 27px 0 48px;
@@ -774,6 +792,7 @@
         margin-top: 16px;
         line-height: 1.6;
       }
+/* Window tint, rain streaks, and rising heat-arrow overlay animations */
       #dw54-darkglass {
         position: absolute;
         left: 30%;
@@ -844,6 +863,7 @@
           opacity: 0.5;
         }
       }
+/* Tablet breakpoint (<= 960px): stack .dw54 visual above control panel */
       @media (max-width: 960px) {
         .dw54-grid {
           grid-template-columns: 1fr;
@@ -859,6 +879,7 @@
           display: none;
         }
       }
+/* Mobile breakpoint (<= 540px): compact visual height and footer text */
       @media (max-width: 540px) {
         .dw54 .wrap {
           width: calc(100% - 26px);
@@ -874,6 +895,7 @@
           gap: 8px;
         }
       }
+/* Accessibility: disable .dw54 rain and heat-arrow animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #dw54-rain.active,
         #dw54-air span {
@@ -881,6 +903,7 @@
         }
       }
 
+/* SVG-based .dw54 visual upgrade: aspect-ratio container, cool-air AC flow, and window tilt */
 .dw54-visual {
         background: #e7eee7;
         min-height: 0;
@@ -943,6 +966,7 @@
           transform: translateY(14px);
         }
       }
+/* Accessibility: disable .dw55 SVG airflow and rain animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #dw-scene.open #dw-hot-air path,
         #dw-scene.cooling #dw-cool-air path,
@@ -950,6 +974,7 @@
           animation: none;
         }
       }
+/* Tablet/mobile breakpoint (<= 850px): preserve 900:620 SVG aspect ratio */
       @media (max-width: 850px) {
         .dw54-visual {
           aspect-ratio: 900/620;

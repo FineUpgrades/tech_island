@@ -1,3 +1,16 @@
+/**
+ * electric-gate.js
+ * Powers the Electric Gate page:
+ * 1. Top visual state tabs (Closed, Arrival, Secured)
+ * 2. Interactive Electric Gate & Auto-Close Countdown simulator (`.gate-visual`)
+ * 3. Special Solution lead-capture modal (`#ti-lead-modal`)
+ */
+
+/* ============================================================================
+ * SECTION 1: Visual State Tab Switcher
+ * - Clicking a tab button updates `.visual[data-state]`, scene/panel titles,
+ *   and `.device span` active/standby badges.
+ * ============================================================================ */
 const details = ["Gate closed", "Gate opening", "Gate secured"];
       const names = ["Closed", "Arrival", "Secured"];
       const b = [...document.querySelectorAll(".tabs button")],
@@ -23,18 +36,24 @@ const details = ["Gate closed", "Gate opening", "Gate secured"];
 
 
 (() => {
+/* ============================================================================
+ * SECTION 2: Interactive Electric Gate & Auto-Close Simulator (`.gate-visual`)
+ * ============================================================================ */
         const $ = (id) => document.getElementById(id),
           v = document.querySelector(".gate-visual");
+        // Gate state: `opened` flag, `remaining` auto-close seconds, and interval/timeout handles
         let opened = false,
           remaining = 0,
           timer = null,
           transitionTimer = null;
+        // Cancels any running countdown interval or open/close transition timeout
         const stop = () => {
           if (timer) clearInterval(timer);
           timer = null;
           if (transitionTimer) clearTimeout(transitionTimer);
           transitionTimer = null;
         };
+        // Updates the gate status text, SVG label, feedback message, and motor indicator
         function setState(state, msg) {
           $("gate-status").textContent = state;
           $("gate-svg-status").textContent = "GATE " + state;
@@ -42,6 +61,7 @@ const details = ["Gate closed", "Gate opening", "Gate secured"];
           $("gate-motor").textContent =
             state === "OPENING" || state === "CLOSING" ? "RUNNING" : "OFF";
         }
+        // Animates the gate closing over 2.1s and marks it CLOSED when finished
         function close(source = "Automatic schedule") {
           stop();
           $("gate-auto").textContent = "CLOSING";
@@ -58,6 +78,7 @@ const details = ["Gate closed", "Gate opening", "Gate secured"];
             $("gate-auto").textContent = "READY";
           }, 2100);
         }
+        // Animates the gate opening over 2.1s, then starts an 8-second auto-close countdown
         function open(source) {
           stop();
           opened = true;
@@ -78,10 +99,12 @@ const details = ["Gate closed", "Gate opening", "Gate secured"];
             }, 1000);
           }, 2100);
         }
+        // Updates the remaining seconds label and countdown progress bar width
         function tick() {
           $("gate-seconds").textContent = remaining + "s";
           $("gate-progress").style.width = (remaining / 8) * 100 + "%";
         }
+        // App and Apple Watch Open/Close button listeners
         $("gate-phone-open").addEventListener("click", () =>
           open("LifeSmart app"),
         );
@@ -101,6 +124,15 @@ const details = ["Gate closed", "Gate opening", "Gate secured"];
       })();
 
 (() => {
+/* ============================================================================
+ * SECTION 3: Special Solution Lead Inquiry Modal (`#ti-lead-modal`)
+ * - Opens when `[data-ti-want]` is clicked and displays the current solution name.
+ * - Handles closing via `.ti-close`, backdrop click, or Escape key, plus Tab
+ *   focus trapping inside the modal.
+ * - On `#ti-lead-form` submit, validates fields, formats an inquiry summary into
+ *   `inquiry`, reveals `#ti-lead-copy`, and opens a `mailto:` draft.
+ * - `#ti-lead-copy` copies the formatted inquiry text to the clipboard.
+ * ============================================================================ */
         const modal = document.getElementById("ti-lead-modal"),
           form = document.getElementById("ti-lead-form"),
           open = document.querySelector("[data-ti-want]");

@@ -1,4 +1,10 @@
-/* Techisland — Shared Lead Capture Modal & CTA Component */
+/* ==========================================================================
+   Techisland — Shared Lead Capture Modal & CTA Component
+   Styles the "Request a quote / consultation" call-to-action banner and the
+   pop-up modal form used across solution and catalog pages.
+   ========================================================================== */
+
+/* Inline call-to-action banner shown on solution pages */
 .ti-lead-cta {
   display: flex;
   align-items: center;
@@ -28,6 +34,7 @@
   color: #617365;
 }
 
+/* Primary CTA and form submit buttons with subtle lift on hover */
 .ti-want-btn,
 .ti-send-btn {
   border: 0;
@@ -51,10 +58,12 @@
   transform: translateY(-1px);
 }
 
+/* Hide the modal completely when the HTML [hidden] attribute is present */
 .ti-modal[hidden] {
   display: none !important;
 }
 
+/* Full-screen darkened & blurred backdrop that centers the modal dialog */
 .ti-modal {
   position: fixed;
   inset: 0;
@@ -67,6 +76,7 @@
   overflow: auto;
 }
 
+/* White dialog card containing the lead form; scrolls internally if tall */
 .ti-modal-box {
   position: relative;
   width: min(490px, 100%);
@@ -95,6 +105,7 @@
   margin: 0 0 15px;
 }
 
+/* Circular "×" close button in the top-right corner of the modal */
 .ti-close {
   position: absolute;
   right: 14px;
@@ -116,6 +127,7 @@
   background: #dfe8da;
 }
 
+/* Vertical stack layout for form fields and labels */
 .ti-lead-form {
   display: grid;
   gap: 11px;
@@ -128,6 +140,7 @@
   gap: 5px;
 }
 
+/* Text inputs, dropdowns, and textarea styling */
 .ti-lead-form input,
 .ti-lead-form textarea,
 .ti-lead-form select {
@@ -143,6 +156,7 @@
   background: #ffffff;
 }
 
+/* Highlight input border in brand green when focused */
 .ti-lead-form input:focus,
 .ti-lead-form textarea:focus,
 .ti-lead-form select:focus {
@@ -161,6 +175,7 @@
   line-height: 1.5;
 }
 
+/* Status message area shown after submitting or copying lead details */
 .ti-lead-feedback {
   font-size: 12px;
   color: #286847;
@@ -168,6 +183,7 @@
   min-height: 1.5em;
 }
 
+/* Click-to-copy summary box for fallback contact details */
 .ti-lead-copy {
   font-size: 12px;
   color: #286847;
@@ -179,12 +195,14 @@
   word-break: break-all;
 }
 
+/* Mobile breakpoint (<= 650px): tighter margins and padding for small screens */
 @media (max-width: 650px) {
   .ti-lead-cta {
     margin: 18px 14px;
     padding: 17px;
   }
-  .ti-modal-box {
+  /* White dialog card containing the lead form; scrolls internally if tall */
+.ti-modal-box {
     padding: 22px 18px;
   }
   .ti-lead-cta strong {

@@ -1,5 +1,10 @@
-/* Techisland - Special Solutions Catalog */
+/* ==========================================================================
+   Techisland — Special Solutions Catalog
+   Styles the Special Solutions directory page: hero banner, category filter
+   chips, search bar, 3-column solution card grid, empty state, and footer.
+   ========================================================================== */
 
+/* Base reset & page typography */
 * {
   box-sizing: border-box;
 }
@@ -25,6 +30,7 @@ textarea {
   font-family: inherit;
 }
 
+/* Centered page container */
 .wrap {
   width: min(var(--max, 1260px), calc(100% - 64px));
   margin-inline: auto;
@@ -35,13 +41,15 @@ textarea {
 .wrap h1 em {
   color: #c2d4a1;
 }
+/* Dark-green hero banner at the top of the catalog */
 .catalog-hero {
   background: linear-gradient(135deg, var(--deep) 0%, var(--forest) 100%);
   padding: 42px 0 36px;
   border-bottom: 1px solid var(--line);
 }
 
-.catalog-hero .wrap {
+.catalog-hero /* Centered page container */
+.wrap {
   position: relative;
   z-index: 2;
 }
@@ -89,7 +97,7 @@ textarea {
   color: #3e7b50;
 }
 
-/* Catalog Filter Bar & Navigation */
+/* Catalog Filter Bar & Navigation — horizontal pill chips for filtering by category */
 .category-bar {
   margin-bottom: 20px;
 }
@@ -146,7 +154,7 @@ textarea {
   line-height: 1;
 }
 
-/* Dynamic List Head & Search */
+/* Dynamic List Head & Search — result counter on the left, pill search input on the right */
 .list-head {
   display: flex;
   align-items: flex-end;
@@ -228,7 +236,7 @@ textarea {
   color: #8c9b8e;
 }
 
-/* Catalog Grid & Cards - scaled down to 3 columns on desktop */
+/* Catalog Grid & Cards — 3 columns on desktop; hidden cards collapse cleanly */
 .catalog {
   padding: 40px 0 64px;
 }
@@ -403,7 +411,7 @@ textarea {
   transform: translateX(2px);
 }
 
-/* Empty State */
+/* Empty State — shown when search/filter matches zero solutions */
 .no-results {
   text-align: center;
   padding: 56px 20px;
@@ -457,7 +465,7 @@ textarea {
   background: #255848;
 }
 
-/* Pool scene animations / nuances */
+/* Pool scene animations / nuances — wave motion for the Pool Automation card thumbnail */
 .pool43-scene {
   --rgb: 1;
   --falls: 0;
@@ -497,6 +505,7 @@ footer {
 }
 
 /* Responsive Breakpoints */
+/* Tablet breakpoint (<= 960px): switch 3-column card grid to 2 columns */
 @media (max-width: 960px) {
   .catalog .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -515,6 +524,7 @@ footer {
   }
 }
 
+/* Mobile/small-tablet breakpoint (<= 768px): horizontally scrollable filter chips and full-width search */
 @media (max-width: 768px) {
   .filters {
     flex-wrap: nowrap;
@@ -540,6 +550,7 @@ footer {
   }
 }
 
+/* Mobile breakpoint (<= 620px): single-column card grid with taller thumbnails */
 @media (max-width: 620px) {
   .hero {
     padding: 36px 0 30px;

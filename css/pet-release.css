@@ -1,3 +1,11 @@
+/* ==========================================================================
+   Techisland — Emergency Pet Release Solution Page
+   Styles the base solution page layout, animated SVG scene states, and the
+   interactive emergency pet-release demo (.pet59: smoke/burglar triggers,
+   gate swing, and animated dog escape).
+   ========================================================================== */
+
+/* Base reset & page typography */
 * {
   box-sizing: border-box;
 }
@@ -17,6 +25,7 @@ select,
 textarea {
   font-family: inherit;
 }
+/* Centered page container with responsive side gutters */
 .wrap {
   width: min(var(--max, 1260px), calc(100% - 64px));
   margin: auto;
@@ -28,6 +37,7 @@ textarea {
 
 
 
+/* Hero banner at the top of the solution page */
 .hero {
   background: linear-gradient(120deg, var(--deep, #102b24), var(--forest, #173b32));
   color: #fff;
@@ -52,6 +62,7 @@ textarea {
   color: #d8e5dc;
   font-size: 16px;
 }
+/* Solution overview cards & interactive demo sections */
 .catalog,
 .demo {
   padding: 48px 0;
@@ -84,6 +95,7 @@ textarea {
   font-size: 11px;
   color: var(--green, #356a48);
 }
+/* Scenario tab buttons */
 .tabs {
   display: flex;
   gap: 7px;
@@ -101,6 +113,7 @@ textarea {
   background: #173c31;
   color: #fff;
 }
+/* Two-column layout: visual scene on the left, device panel on the right */
 .grid {
   display: grid;
   grid-template-columns: 1.8fr 0.9fr;
@@ -151,6 +164,7 @@ textarea {
 .visual p {
   color: #dce9df;
 }
+/* Right-hand device status panel */
 .panel {
   border: 1px solid var(--line, #dfe5db);
   background: #fff;
@@ -200,6 +214,7 @@ textarea {
   font-size: 11px;
   color: var(--muted, #65736b);
 }
+/* Tablet/mobile breakpoint (<= 850px): stack cards and demo columns vertically */
 @media (max-width: 850px) {
   
   .grid,
@@ -208,6 +223,7 @@ textarea {
   }
 }
 
+/* Shared SVG scene animation layer (replaces static photo with animated SVG) */
 .solution-photo {
   display: none !important;
 }
@@ -253,6 +269,7 @@ textarea {
 .speaker {
   animation: pulse2 0.8s ease-in-out infinite alternate;
 }
+/* Keyframe animations for dashed flow lines, water, alerts, and rain */
 @keyframes dash {
   to {
     stroke-dashoffset: -48;
@@ -273,6 +290,7 @@ textarea {
     transform: translateY(35px);
   }
 }
+/* Scene state transforms controlled by the container's data-state attribute */
 .visual[data-state="1"] .gate-left {
   transform: translateX(-95px);
 }
@@ -300,12 +318,14 @@ textarea {
 .cage-door {
   transition: transform 1.2s ease;
 }
+/* Accessibility: disable SVG animations when user prefers reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .solution-svg * {
     animation: none !important;
   }
 }
 
+/* Page-level CSS custom properties (typography and brand color tokens) */
 :root {
   --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --serif: var(--font-primary);
@@ -317,6 +337,7 @@ textarea {
   --line: #dfe5db;
 }
 
+/* Pet Release interactive demo (.pet59): SVG yard scene and control panel */
 .pet59 {
   padding: 35px 0 65px;
   background: #f8f9f5;
@@ -373,6 +394,7 @@ textarea {
   letter-spacing: -0.02em;
   margin: 8px 0 14px;
 }
+/* Trigger buttons (Fire/Smoke vs. Burglar) and active state highlight */
 .pet59-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -397,6 +419,7 @@ textarea {
   font-size: 11px;
   font-weight: 400;
 }
+/* Live sensor & latch status readout cards */
 .pet59-status {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -435,6 +458,7 @@ textarea {
   color: #76867b;
   margin-top: 20px;
 }
+/* Smooth transitions and state-driven animations for the dog & escape gate */
 #dog-gate {
   transition: transform 0.75s;
 }
@@ -442,7 +466,8 @@ textarea {
   transition: transform 1.1s;
 }
 #dog-scene[data-mode="fire"] #dog-gate,
-#dog-scene[data-mode="burglar"] #dog-gate {
+#dog-scene[data-mode="burglar"] /* Smooth transitions and state-driven animations for the dog & escape gate */
+#dog-gate {
   transform: perspective(200px) rotateY(-70deg);
 }
 #dog-scene[data-mode="fire"] #dog-animal {
@@ -472,11 +497,13 @@ textarea {
     opacity: 0.6;
   }
 }
+/* Tablet/mobile breakpoint (<= 860px): stack SVG illustration above the control panel */
 @media (max-width: 860px) {
   .pet59-grid {
     grid-template-columns: 1fr;
   }
 }
+/* Accessibility: disable dog tail/bark animations when reduced motion is requested */
 @media (prefers-reduced-motion: reduce) {
   #dog-tail,
   #dog-burglar {

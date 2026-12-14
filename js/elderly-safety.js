@@ -1,3 +1,24 @@
+/**
+ * elderly-safety.js
+ * Powers the Elderly Safety & Care page:
+ * 1. Core Interactive Scene (`#e-scene`) for Bedside Panic Button, Bathroom
+ *    Occupancy/Fall Timer, and basic Room Remote controls.
+ * 2. Enhanced 8-Button Room Remote Overlay (`#room-remote-overlay`) that
+ *    synchronizes bedroom lights, curtains, AC, and TV visuals.
+ * 3. Special Solution Lead Inquiry Modal (`#ti-lead-modal`).
+ */
+
+/* ============================================================================
+ * SECTION 1: Elderly Safety Scene (Panic Button, Bathroom Timer, Room Remote)
+ * - State variables: `scene` ('panic' | 'bath' | 'remote'), `panic` (bool),
+ *   `entered` (bool), `fall` (bool), `timer` (timeout handle), `remote` (string).
+ * - `info`: scene titles and descriptions for each tab.
+ * - `rows()`: builds status rows for the active scene.
+ * - `setVisible(id, on)` / `clearTimer()` / `paint()`: update SVG opacity,
+ *   status list HTML, button visibility, and explanatory captions.
+ * - `select(which)`, `togglePanic()`, `enter()`, `testFall()`, `exitBath()`:
+ *   state transitions and 1-second fast-forward fall simulation.
+ * ============================================================================ */
 (()=>{
 const $=id=>document.getElementById(id),svg=$('e-scene');let scene='panic',panic=false,entered=false,fall=false,timer=null,remote='';
 const info={panic:['Bedside Panic Button','Press the bedside panic button to sound a local alarm and show a LifeSmart App notification and caregiver help request.','BEDSIDE PANIC BUTTON'],bath:['Bathroom Safety','Click the bathroom door to enter. The human-presence sensor detects occupancy and starts an eight-minute timer. Test Fall fast-forwards eight minutes in one second.','BATHROOM SAFETY'],remote:['8-Button Room Remote','Control service requests, lighting, curtains, air conditioning and TV. Compatible voice assistants can support these functions.','ELDERLY CONVENIENCE']};
@@ -19,6 +40,15 @@ select('panic');
 })();
 
 (()=>{
+/* ============================================================================
+ * SECTION 2: 8-Button Room Remote Controller & Visual Sync
+ * - Manages `current` room state (`call`, `mode`, `lights`, `curtains`, `ac`, `tv`).
+ * - `reset()`, `render()`, `action(i)`: updates SVG room lighting classes, TV
+ *   screen/LED, AC airflow indicator, and status readout rows.
+ * - Captures clicks on `#care-remote-buttons` in capture phase so remote actions
+ *   use the rich room state without affecting Panic or Bathroom modes.
+ * - Uses a `MutationObserver` on `#care-remote` to show/hide `#room-remote-overlay`.
+ * ============================================================================ */
 const $=id=>document.getElementById(id);
 const names=['Call','Sleep','Day','Night','Curtain Open','Curtain Close','Aircon On/Off','TV On/Off'];
 const labels=['CALL','SLEEP','DAY','NIGHT','OPEN','CLOSE','AC','TV'];
@@ -79,6 +109,15 @@ reset();sync();
 })();
 
 (()=>{
+/* ============================================================================
+ * SECTION 3: Special Solution Lead Inquiry Modal (`#ti-lead-modal`)
+ * - Opens when `[data-ti-want]` is clicked and displays the current solution name.
+ * - Handles closing via `.ti-close`, backdrop click, or Escape key, plus Tab
+ *   focus trapping inside the modal.
+ * - On `#ti-lead-form` submit, validates fields, formats an inquiry summary into
+ *   `inquiry`, reveals `#ti-lead-copy`, and opens a `mailto:` draft.
+ * - `#ti-lead-copy` copies the formatted inquiry text to the clipboard.
+ * ============================================================================ */
 const modal=document.getElementById('ti-lead-modal'),form=document.getElementById('ti-lead-form'),open=document.querySelector('[data-ti-want]');if(!modal||!form||!open)return;
 const solution=document.body.dataset.tiSolution||document.title.split('|')[0].trim();document.getElementById('ti-lead-solution').textContent=solution;
 const close=()=>{modal.hidden=true;open.focus()};open.addEventListener('click',()=>{modal.hidden=false;modal.querySelector('input').focus()});modal.querySelector('.ti-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const nodes=[...modal.querySelectorAll('button,input,textarea,select')].filter(n=>!n.hidden);if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===nodes.at(-1)){e.preventDefault();nodes[0].focus()}}});

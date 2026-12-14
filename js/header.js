@@ -1,14 +1,23 @@
+/**
+ * header.js
+ * Shared navigation, scroll, back-to-top, modal scroll-lock, and Privacy dialog
+ * behavior used across all Techisland pages.
+ */
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Primary header, mobile navigation drawer, and hamburger toggle button
   const header = document.querySelector(".site-header");
   const menu = document.getElementById("main-nav");
   const menuToggle = document.querySelector(".menu-toggle");
 
+  // Mobile navigation drawer open/close controls
   if (menu && menuToggle) {
+    // Helper to render an inline SVG <use> icon inside the toggle button
     const svgIcon = (name) =>
       `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 
+    // Updates CSS classes, ARIA attributes, and hamburger/close icon
     const setMenu = (open) => {
       menu.classList.toggle("is-open", open);
       menu.classList.toggle("open", open);
@@ -20,21 +29,25 @@ document.addEventListener("DOMContentLoaded", () => {
       menuToggle.innerHTML = svgIcon(open ? "close" : "menu");
     };
 
+    // Toggle drawer when the hamburger button is clicked
     menuToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
     });
 
+    // Close the mobile drawer after clicking any nav link
     menu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setMenu(false));
     });
 
+    // Close the mobile drawer when clicking outside the header
     document.addEventListener("click", (event) => {
       if (header && !event.composedPath().includes(header)) {
         setMenu(false);
       }
     });
 
+    // Close the mobile drawer on Escape and return focus to the toggle button
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.classList.contains("is-open")) {
         setMenu(false);
@@ -42,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Automatically close the mobile drawer if the viewport widens past mobile breakpoint
     window.addEventListener(
       "resize",
       () => {
@@ -53,10 +67,12 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // Add `.scrolled` class to the header once the user scrolls past 8px
   if (header) {
     const onScroll = () => {
       header.classList.toggle("scrolled", window.scrollY > 8);
     };
+    // Automatically close the mobile drawer if the viewport widens past mobile breakpoint
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
@@ -82,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Universal modal dialog scroll lock & state synchronization
+  // Synchronizes `body.dialog-open` to lock background scrolling whenever any native <dialog> or `.ti-modal` is open
   const syncDialogLock = () => {
     const isAnyNativeOpen = Array.from(document.querySelectorAll("dialog")).some(
       (d) => d.open
@@ -92,6 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.toggle("dialog-open", isAnyNativeOpen || isAnyTiOpen);
   };
 
+  // Watch `.ti-modal` elements for `hidden` attribute changes
   const tiModals = document.querySelectorAll(".ti-modal");
   if (tiModals.length > 0) {
     const observer = new MutationObserver(syncDialogLock);
@@ -100,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  // Hook native <dialog> close events and wrap `showModal()` so scroll lock updates immediately
   document.querySelectorAll("dialog").forEach((d) => {
     d.addEventListener("close", syncDialogLock);
     const origShow = d.showModal;
@@ -112,6 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Universal Privacy & Website Notes Dialog Handler
+  //Lazily creates and opens the Privacy & Website Notes <dialog>
   const openPrivacyDialog = () => {
     let dialog = document.getElementById("privacy-dialog");
     if (!dialog) {
@@ -194,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
     syncDialogLock();
   };
 
+  // Attach click handlers to all `[data-open-privacy]` buttons/links (e.g. footer)
   document.querySelectorAll("[data-open-privacy]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();

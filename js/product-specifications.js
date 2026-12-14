@@ -1,3 +1,10 @@
+/**
+ * product-specifications.js
+ * Static technical specification dataset (`window.productSpecifications`).
+ * Each entry maps a product `title` and reference `url` to a key-value map of
+ * hardware specifications, read by `products.js` (for the Product Details modal)
+ * and `admin.js` (as fallback specs when editing existing products).
+ */
 window.productSpecifications = [
     {
         "title":  "RS485 Converter",

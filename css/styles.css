@@ -1,6 +1,14 @@
 @import "./tokens.css";
 @import "./hex-nav.css";
-/* Techisland Smarthome — design-first, human-first. No build step or remote dependencies. */
+/* ==========================================================================
+   Techisland Smarthome — Main Landing Page Stylesheet
+   Design-first, human-first. No build step or remote dependencies.
+   Covers base resets, hero section, brand strip, service catalog, local-first
+   technical story, interactive room scenes, energy/planning, process, FAQ,
+   consultation/pre-footer, dialogs, and responsive breakpoints.
+   ========================================================================== */
+
+/* Global Reset & Base Typography */
 * {
   box-sizing: border-box;
 }
@@ -109,6 +117,7 @@ em {
   font-style: italic;
   font-weight: inherit;
 }
+/* Centered page container and vertical section rhythm */
 .wrap {
   width: min(var(--max), calc(100% - 112px));
   margin-inline: auto;
@@ -264,7 +273,7 @@ em {
   color: var(--muted);
 }
 /* Header & Navigation governed by header.css */
-/* Hero */
+/* Hero — full-width opening banner with background video/image and primary CTAs */
 .hero {
   position: relative;
   min-height: 737px;
@@ -277,12 +286,13 @@ em {
   top: 0;
   bottom: 0;
   right: 0;
-  width: 55%;
+  width: 50%;
 }
 .hero-visual:after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     linear-gradient(
       90deg,
@@ -292,11 +302,14 @@ em {
     ),
     linear-gradient(0deg, rgba(13, 29, 25, 0.75), transparent 42%);
 }
-.hero-visual img {
+.hero-visual img,
+.hero-visual .hero-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 58%;
+  object-position: center center;
 }
 .hero-grain {
   position: absolute;
@@ -314,41 +327,12 @@ em {
   padding-top: 56px;
   padding-bottom: 64px;
   pointer-events: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 40px;
 }
 .hero-content-main {
-  min-width: 0;
-}
-.hero-showcase-card {
-  width: clamp(210px, 21vw, 275px);
-  pointer-events: none;
-  justify-self: end;
-}
-.hero-showcase-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(211, 223, 183, 0.28);
-  background: #102a20;
-  box-shadow: 0 22px 54px rgba(7, 22, 17, 0.45);
-}
-.hero-showcase-frame img,
-.hero-showcase-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  pointer-events: none;
+  max-width: 660px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-showcase-video {
+  .hero-visual .hero-video {
     display: none;
   }
 }
@@ -451,7 +435,7 @@ em {
   height: 18px;
   transform: rotate(90deg);
 }
-/* Brand strip and introduction */
+/* Brand strip and introduction — partner logos and value proposition */
 .partner-strip {
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -539,7 +523,7 @@ em {
   color: var(--muted);
   margin: 0;
 }
-/* Service catalog */
+/* Service catalog — core smart-home capabilities grid */
 .services {
   background: #eff2e9;
 }
@@ -650,7 +634,7 @@ em {
   color: #74816c;
   margin: 0;
 }
-/* Technical local-first story */
+/* Technical local-first story — explains offline reliability and local hub architecture */
 .technical {
   background: var(--forest);
   color: #fff;
@@ -1194,7 +1178,7 @@ em {
   line-height: 1.85;
   margin: 0;
 }
-/* Process */
+/* Process — 4-step consultation-to-handover workflow */
 .process {
   background: #ecefe5;
 }
@@ -1258,7 +1242,7 @@ em {
   width: 18px;
   height: 18px;
 }
-/* FAQ */
+/* FAQ — expandable <details>/<summary> accordion layout */
 .faq-section {
   background: #fcfdf8;
 }
@@ -1577,7 +1561,7 @@ em {
 .footer-disclaimer {
   color: #93b5a2;
 }
-/* Dialogs */
+/* Dialogs — privacy policy and architectural scene dossier modals */
 .site-dialog {
   width: min(680px, calc(100% - 32px));
   max-height: calc(100dvh - 56px);
@@ -1692,7 +1676,7 @@ em {
   margin: 18px 0 0;
   font-size: 11px;
 }
-/* Tablet */
+/* Wide desktop breakpoint (>= 1600px): scale up hero height and headline size */
 @media (min-width: 1600px) {
   .hero {
     min-height: 810px;
@@ -1714,6 +1698,7 @@ em {
     margin-top: 75px;
   }
 }
+/* Laptop/tablet breakpoint (<= 1150px): tighten container gutters and section padding */
 @media (max-width: 1150px) {
   .wrap {
     width: calc(100% - 80px);
@@ -1783,6 +1768,7 @@ em {
     font-size: 11px;
   }
 }
+/* Tablet breakpoint (<= 920px): stack two-column sections and compact hero layout */
 @media (max-width: 920px) {
   .hero {
     min-height: 705px;
@@ -2052,7 +2038,7 @@ em {
     font-size: 11px;
   }
 }
-/* Phone */
+/* Phone breakpoint (<= 720px): single-column layouts and mobile-friendly spacing */
 @media (max-width: 720px) {
   html {
     scroll-padding-top: 84px;
@@ -2093,12 +2079,6 @@ em {
   .hero-content {
     padding-top: 48px;
     padding-bottom: 52px;
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .hero-showcase-card {
-    width: min(260px, 72vw);
-    justify-self: start;
   }
   .hero .eyebrow {
     font-size: 11px;
@@ -2710,6 +2690,7 @@ em {
     max-height: 260px;
   }
 }
+/* Narrow phone breakpoint (<= 370px): extra-compact text and padding for small viewports */
 @media (max-width: 370px) {
   .wrap {
     width: calc(100% - 36px);
@@ -4368,6 +4349,7 @@ em {
     display: block;
   }
 }
+/* Mobile breakpoint (<= 600px): 2-column device state cards and full-width action buttons */
 @media (max-width: 600px) {
   .scene-states {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -4541,6 +4523,7 @@ em {
     gap: 18px !important;
   }
 }
+/* Tablet breakpoint (<= 900px): stack room visual above device status panel */
 @media (max-width: 900px) {
   .room-console {
     grid-template-columns: 1fr !important;
@@ -4689,6 +4672,7 @@ em {
     grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr) !important;
   }
 }
+/* Tablet breakpoint (<= 900px): stack room visual above device status panel */
 @media (max-width: 900px) {
   .room-console {
     grid-template-columns: 1fr !important;
@@ -5185,7 +5169,8 @@ em {
   margin: 0;
 }
 
-/* Responsive Breakpoints & Viewport-Relative Scaling */
+/* Responsive Breakpoints & Viewport-Relative Scaling for Unified Room Console */
+/* Mid-sized desktop breakpoint (901px–1100px): keep side-by-side console balanced */
 @media (max-width: 1100px) and (min-width: 901px) {
   .room-console {
     grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr) !important;
@@ -5193,6 +5178,7 @@ em {
   }
 }
 
+/* Tablet breakpoint (<= 900px): stack room visual above device status panel */
 @media (max-width: 900px) {
   .room-console {
     display: flex !important;
@@ -5225,6 +5211,7 @@ em {
   }
 }
 
+/* Small tablet breakpoint (<= 820px): stack Scene Dossier modal columns vertically */
 @media (max-width: 820px) {
   .scene-dialog-grid {
     grid-template-columns: 1fr;
@@ -5235,6 +5222,7 @@ em {
   }
 }
 
+/* Mobile breakpoint (<= 600px): 2-column device state cards and full-width action buttons */
 @media (max-width: 600px) {
   .scene-states {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

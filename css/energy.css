@@ -1,3 +1,11 @@
+/* ==========================================================================
+   Techisland — Smart Energy & Backup Power Solution Page
+   Styles the base solution page layout, animated SVG scene states, and the
+   interactive energy-routing diagram (.energy67: solar, outage, EV V2L, and
+   generator backup flows with animated dashed paths and smoke plumes).
+   ========================================================================== */
+
+/* Base reset & page typography */
 * {
         box-sizing: border-box;
       }
@@ -28,6 +36,7 @@
       
       
       
+/* Hero banner at the top of the solution page */
       .hero {
         background: linear-gradient(120deg, var(--deep, #102b24), var(--forest, #173b32));
         color: #fff;
@@ -200,6 +209,7 @@
         font-size: 11px;
         color: var(--muted, #65736b);
       }
+/* Tablet/mobile breakpoint (<= 850px): stack cards and demo columns vertically */
       @media (max-width: 850px) {
         
         .grid,
@@ -208,6 +218,7 @@
         }
       }
 
+/* Shared SVG scene animation layer (replaces static photo with animated SVG) */
 .solution-photo {
         display: none !important;
       }
@@ -300,12 +311,14 @@
       .cage-door {
         transition: transform 1.2s ease;
       }
+/* Accessibility: disable SVG animations when user prefers reduced motion */
       @media (prefers-reduced-motion: reduce) {
         .solution-svg * {
           animation: none !important;
         }
       }
 
+/* Page-level CSS custom properties (typography and brand color tokens) */
 :root {
         --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         --serif: var(--font-primary);
@@ -317,6 +330,7 @@
         --line: #dfe5db;
       }
 
+/* Energy & Backup Power interactive demo (.energy67): SVG diagram and mode controls */
 .energy67 {
         padding: 30px 0 68px;
         background: #f8f8f2;
@@ -445,6 +459,7 @@
         color: #748477 !important;
         line-height: 1.6;
       }
+/* Animated power-flow paths when Solar, EV, or Generator mode is active */
       #ev-solar-flow,
       #ev-v2l-flow,
       #ev-generator-flow,
@@ -465,17 +480,20 @@
           stroke-dashoffset: -56;
         }
       }
+/* Tablet/mobile breakpoint (<= 900px): stack diagram above control panel */
       @media (max-width: 900px) {
         .energy67-grid {
           grid-template-columns: 1fr;
         }
       }
+/* Accessibility: disable diagram flow animations when reduced motion is requested */
       @media (prefers-reduced-motion: reduce) {
         #ev-diagram path {
           animation: none !important;
         }
       }
 
+/* Highlighted EV V2L (blue) and Generator (amber) emergency flow paths */
 #ev-diagram.ev #ev-v2l-flow {
         stroke: #168bd1;
         stroke-width: 12;
@@ -493,6 +511,7 @@
         opacity: 0 !important;
         animation: none !important;
       }
+/* Accessibility: stop animated dashes on V2L and generator paths for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #ev-diagram.ev #ev-v2l-flow,
         #ev-diagram.generator #ev-generator-flow {
@@ -502,6 +521,7 @@
       }
 
 /* One energy route per actual function, with backup and battery-to-house routes independent. */
+/* Animated power-flow paths when Solar, EV, or Generator mode is active */
       #ev-solar-flow,
       #ev-v2l-flow,
       #ev-generator-flow,
@@ -535,6 +555,7 @@
           stroke-dashoffset: -48;
         }
       }
+/* Accessibility: disable #ev69 energy route animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #ev69-energy-routes path {
           animation: none !important;
@@ -561,6 +582,7 @@
         filter: drop-shadow(0 4px 5px rgba(22, 51, 44, 0.14));
       }
 
+/* Generator exhaust smoke and house light-bulb glow animations */
 #ev-diagram.generator #ev71-gen-smoke {
         opacity: 1;
       }
@@ -584,6 +606,7 @@
           opacity: 0.13;
         }
       }
+/* Accessibility: stop generator smoke and bulb glow animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #ev-diagram.generator #ev71-gen-smoke path,
         #ev-diagram #ev71-house-bulb circle {
@@ -629,6 +652,7 @@
           stroke-dashoffset: -68;
         }
       }
+/* Multi-plume rising generator exhaust smoke animation */
       #ev72-smoke {
         opacity: 0;
         visibility: hidden;
@@ -679,6 +703,7 @@
           transform: translateY(-28px) scale(1.35);
         }
       }
+/* Accessibility: disable #ev72 route and smoke animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #ev-diagram.ev #ev72-ev-route,
         #ev-diagram.generator #ev72-gen-route,
@@ -731,6 +756,7 @@
         opacity: 1;
         visibility: visible;
       }
+/* Accessibility: disable final #ev72 route animations for reduced motion */
       @media (prefers-reduced-motion: reduce) {
         #ev-diagram.generator #ev72-gen-route,
         #ev-diagram.ev #ev72-ev-route {

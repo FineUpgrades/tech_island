@@ -1,5 +1,12 @@
 @import "./tokens.css";
-/* Tech Island Admin Stylesheet */
+/* ==========================================================================
+   Tech Island Admin Stylesheet
+   Styles the product catalog admin dashboard: sticky top bar, auth login
+   card, summary stat cards, search/filter toolbar, products table, modal
+   editor with dynamic specification rows, image upload zone, and toasts.
+   ========================================================================== */
+
+/* Admin color tokens (extends tokens.css with danger, warning, and success states) */
 :root {
   --ink: #213d34;
   --forest: #173b32;
@@ -27,6 +34,7 @@
   --shadow-lg: 0 20px 45px rgba(17, 45, 33, 0.14);
 }
 
+/* Full-height flex column layout so footer/container fill the viewport */
 body {
   margin: 0;
   background: var(--paper);
@@ -39,6 +47,7 @@ body {
   flex-direction: column;
 }
 
+/* Sticky white top navigation bar with brand badge and branch indicator */
 .admin-header {
   background: var(--white);
   border-bottom: 1px solid var(--line);
@@ -101,6 +110,7 @@ body {
   gap: 12px;
 }
 
+/* Reusable button variants (primary forest, secondary outline, danger red, icon) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -165,7 +175,7 @@ body {
   color: var(--ink);
 }
 
-/* Layout container */
+/* Layout container — centers dashboard content up to 1300px */
 .admin-container {
   max-width: 1300px;
   margin: 30px auto;
@@ -175,7 +185,7 @@ body {
   flex: 1;
 }
 
-/* Config Notice */
+/* Config Notice — warning banner shown when GitHub/API config is missing */
 .banner {
   border-radius: var(--radius-lg);
   padding: 20px 24px;
@@ -211,7 +221,7 @@ body {
   display: inline-block;
 }
 
-/* Auth / Login View */
+/* Auth / Login View — centered card for admin token/password sign-in */
 .login-card {
   max-width: 440px;
   margin: 60px auto;
@@ -293,7 +303,7 @@ textarea.form-control {
   color: var(--success);
 }
 
-/* Dashboard View */
+/* Dashboard View — responsive summary metric cards */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -323,7 +333,7 @@ textarea.form-control {
   color: var(--forest);
 }
 
-/* Control Toolbar */
+/* Control Toolbar — search input and category filter/action buttons */
 .toolbar {
   background: var(--white);
   border: 1px solid var(--line);
@@ -363,7 +373,7 @@ textarea.form-control {
   pointer-events: none;
 }
 
-/* Products Table */
+/* Products Table — clean data table with thumbnail previews and action buttons */
 .table-card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -443,7 +453,7 @@ textarea.form-control {
   gap: 8px;
 }
 
-/* Empty State */
+/* Empty State — centered message when no products match search/filter */
 .empty-state {
   text-align: center;
   padding: 60px 20px;
@@ -459,7 +469,7 @@ textarea.form-control {
   margin: 0 0 20px;
 }
 
-/* Modal Dialogs */
+/* Modal Dialogs — fade-in overlay and scrollable card for adding/editing products */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -505,7 +515,8 @@ textarea.form-control {
   color: var(--forest);
 }
 
-.modal-body {
+.modal-/* Full-height flex column layout so footer/container fill the viewport */
+body {
   padding: 24px;
 }
 
@@ -518,7 +529,7 @@ textarea.form-control {
   gap: 12px;
 }
 
-/* Image Upload Preview */
+/* Image Upload Preview — dashed dropzone and thumbnail preview */
 .image-upload-zone {
   border: 2px dashed var(--line);
   border-radius: var(--radius);
@@ -543,7 +554,7 @@ textarea.form-control {
   display: none;
 }
 
-/* Toast System */
+/* Toast System — bottom-right floating notification stack */
 .toast-container {
   position: fixed;
   bottom: 24px;
@@ -578,7 +589,7 @@ textarea.form-control {
   }
 }
 
-/* User Pill in Header */
+/* User Pill in Header — shows signed-in status with green indicator dot */
 .user-badge {
   display: flex;
   align-items: center;
@@ -598,7 +609,7 @@ textarea.form-control {
   background: var(--green);
 }
 
-/* Two-Column Modal Form Layout */
+/* Two-Column Modal Form Layout — product fields on left, specs sidebar on right */
 .modal-grid-layout {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -612,7 +623,7 @@ textarea.form-control {
   flex-direction: column;
 }
 
-/* Specifications Sidebar Box */
+/* Specifications Sidebar Box — scrollable key/value spec rows with remove buttons */
 .specs-sidebar-box {
   background: #f7f9f5;
   border: 1px solid var(--line);
@@ -688,6 +699,7 @@ textarea.form-control {
   color: var(--white);
 }
 
+/* Tablet/mobile breakpoint (<= 768px): stack modal form columns vertically */
 @media (max-width: 768px) {
   .modal-grid-layout {
     grid-template-columns: 1fr;

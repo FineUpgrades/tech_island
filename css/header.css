@@ -1,13 +1,18 @@
-/* Techisland Smarthome — Shared Header, Navigation & Footer Components */
+/* ==========================================================================
+   Techisland Smarthome — Shared Header, Navigation & Footer Components
+   Imports global tokens, lead modal, and hex nav, then styles the sticky
+   site header, mobile drawer menu, site footer, and privacy/notes dialogs.
+   ========================================================================== */
 @import "./tokens.css";
 @import "./lead-modal.css";
 @import "./hex-nav.css";
 
+/* Offset anchor jump targets so sticky header doesn't cover section headings */
 html {
   scroll-padding-top: 110px;
 }
 
-/* Skip link & Accessibility */
+/* Skip link & Accessibility — hidden until focused by keyboard users */
 .skip-link {
   position: fixed;
   top: -80px;
@@ -25,6 +30,7 @@ html {
   top: 14px;
 }
 
+/* Screen-reader-only utility: visually hidden but read by assistive tech */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -54,7 +60,7 @@ html {
   color: var(--muted);
 }
 
-/* Header & Primary Navigation */
+/* Header & Primary Navigation — sticky frosted-glass bar at top of viewport */
 .site-header {
   position: sticky;
   top: 0;
@@ -65,6 +71,7 @@ html {
   backdrop-filter: blur(16px);
 }
 
+/* Add subtle drop shadow once the user scrolls down the page */
 .site-header.scrolled {
   box-shadow: 0 5px 22px rgba(20, 45, 32, 0.06);
 }
@@ -101,6 +108,7 @@ html {
   border-left: 1px solid #dce3d6;
 }
 
+/* Desktop navigation links with animated underline on hover/active */
 .main-nav {
   display: flex;
   align-items: center;
@@ -173,6 +181,7 @@ html {
   stroke-linejoin: round;
 }
 
+/* Hamburger toggle button and mobile-only CTA (hidden on desktop) */
 .menu-toggle {
   display: none;
   width: 44px;
@@ -185,6 +194,7 @@ html {
 }
 
 /* Responsive Navigation */
+/* Laptop breakpoint (<= 1280px): hide brand tagline and tighten link spacing */
 @media (max-width: 1280px) {
   .nav-shell {
     width: calc(100% - 48px);
@@ -192,7 +202,8 @@ html {
   .brand-descriptor {
     display: none;
   }
-  .main-nav {
+  /* Desktop navigation links with animated underline on hover/active */
+.main-nav {
     gap: 24px;
   }
   .site-header .button,
@@ -203,6 +214,7 @@ html {
   }
 }
 
+/* Small laptop breakpoint (<= 920px): slightly shrink header height and logo */
 @media (max-width: 920px) {
   .nav-shell {
     height: 86px;
@@ -211,7 +223,8 @@ html {
     width: 74px;
     height: 62px;
   }
-  .main-nav {
+  /* Desktop navigation links with animated underline on hover/active */
+.main-nav {
     gap: 18px;
   }
   .main-nav > a {
@@ -219,6 +232,7 @@ html {
   }
 }
 
+/* Tablet/mobile breakpoint (<= 900px): switch to hamburger menu & dropdown drawer */
 @media (max-width: 900px) {
   .nav-shell {
     width: calc(100% - 36px);
@@ -253,7 +267,8 @@ html {
     height: 14px;
     width: 14px;
   }
-  .menu-toggle {
+  /* Hamburger toggle button and mobile-only CTA (hidden on desktop) */
+.menu-toggle {
     display: grid;
     place-items: center;
     width: 31px;
@@ -264,7 +279,8 @@ html {
     width: 22px;
     height: 22px;
   }
-  .main-nav {
+  /* Desktop navigation links with animated underline on hover/active */
+.main-nav {
     display: none;
     position: absolute;
     top: 80px;
@@ -298,8 +314,10 @@ html {
   }
 }
 
+/* Small tablet breakpoint (<= 720px): enlarge hamburger tap target to 44x44px */
 @media (max-width: 720px) {
-  .menu-toggle {
+  /* Hamburger toggle button and mobile-only CTA (hidden on desktop) */
+.menu-toggle {
     width: 44px;
     height: 44px;
     flex: 0 0 44px;
@@ -312,6 +330,7 @@ html {
   }
 }
 
+/* Mobile breakpoint (<= 520px): hide brand tagline so logo and CTA fit cleanly */
 @media (max-width: 520px) {
   .brand-descriptor {
     display: none;
@@ -321,7 +340,7 @@ html {
   }
 }
 
-/* Site Footer */
+/* Site Footer — dark-green bottom band with brand mark, links, and disclaimer */
 .site-footer {
   background: #0a2922;
   padding: 16px 0;
@@ -421,6 +440,7 @@ html {
   max-width: 1060px;
 }
 
+/* Tablet/mobile footer breakpoint (<= 900px): wrap footer blocks and stack bottom links */
 @media (max-width: 900px) {
   .site-footer {
     padding: 24px 0 18px;
@@ -458,6 +478,7 @@ html {
   }
 }
 
+/* Print styles: hide interactive header and footer buttons when printing */
 @media print {
   .site-header,
   .site-footer button {
@@ -469,6 +490,7 @@ html {
 }
 
 /* Universal Site Dialog Styles (Privacy & Website Notes) */
+/* Centered native <dialog> card with dark blurred backdrop */
 .site-dialog {
   position: fixed;
   inset: 0;
@@ -554,6 +576,7 @@ html {
   text-underline-offset: 3px;
 }
 
+/* Mobile dialog breakpoint (<= 600px): reduce inner dialog padding and heading size */
 @media (max-width: 600px) {
   .dialog-content {
     padding: 42px 20px 24px;
@@ -568,6 +591,7 @@ html {
     right: 10px;
   }
 }
+/* Print styles: hide modal dialogs when printing */
 @media print {
   .site-dialog {
     display: none !important;

@@ -1,6 +1,15 @@
+/**
+ * hex-nav.js
+ * Builds the floating concentric-hexagon quick-navigation widget (`#ti-hex-nav`):
+ * - 13 intersection nodes (1 center hub + 6 inner ring + 6 outer ring)
+ * - Weighted graph & Dijkstra shortest-path routing along hexagon grid lines
+ * - Animated glowing orb & stroke-dashoffset trail between nodes before navigating
+ * - SessionStorage persistence for active node & cross-page arrival banner
+ */
 "use strict";
 
 (() => {
+  // Resolve the site root URL relative to this script tag so navigation works from any subfolder or file:// URL
   const currentScript = document.currentScript;
   const siteRoot =
     currentScript instanceof HTMLScriptElement && currentScript.src
@@ -19,6 +28,7 @@
   const R_OUT = 138;
   const ANGLES_DEG = [-90, -30, 30, 90, 150, -150];
 
+  // Converts polar coordinates (radius, angle in degrees) into SVG (x, y) coordinates around (CX, CY)
   const polar = (radius, deg) => {
     const rad = (deg * Math.PI) / 180;
     return {
@@ -225,6 +235,7 @@
     ADJ[b].push({ id: a, dist });
   });
 
+  // Dijkstra's algorithm: finds the shortest sequence of node IDs from `startId` to `endId` along grid edges
   const findShortestPath = (startId, endId) => {
     if (!NODE_MAP[startId] || !NODE_MAP[endId]) return [endId];
     if (startId === endId) return [startId];
@@ -271,6 +282,7 @@
     return path[0] === startId ? path : [startId, endId];
   };
 
+  // Builds an absolute URL for a target node (appending `index.html` when opened via `file://`)
   const buildTargetUrl = (node) => {
     let relPath = node.path || "";
     if (isFileProtocol) {
@@ -281,12 +293,14 @@
     return url;
   };
 
+  // Checks whether the current browser location is the site's root/homepage
   const isHomepage = () => {
     const rootPath = siteRoot.pathname.replace(/index\.html$/, "");
     const curPath = window.location.pathname.replace(/index\.html$/, "");
     return curPath === rootPath;
   };
 
+  // Determines which hex node corresponds to the current URL path, hash, or saved session state
   const detectCurrentNodeId = () => {
     const pathLower = window.location.pathname.toLowerCase();
     const matchedPage = NODES.find(
@@ -325,12 +339,14 @@
     return "center";
   };
 
+  // Helper to create an SVG element with attributes in the SVG XML namespace
   const svgEl = (tag, attrs = {}) => {
     const el = document.createElementNS(SVG_NS, tag);
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
     return el;
   };
 
+  // Converts an array of node IDs into an SVG path `d` string (`M x y L x y ...`)
   const pathDFromIds = (ids) =>
     ids
       .map((id, idx) => {
@@ -339,9 +355,11 @@
       })
       .join(" ");
 
+  // Smooth cubic easing function (0..1 -> 0..1) for the traveling light orb animation
   const easeInOutCubic = (t) =>
     t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+  // Builds the floating trigger + SVG hex panel, wires hover/click/keyboard events, and mounts to <body>
   const initHexNav = () => {
     if (document.getElementById("ti-hex-nav")) return;
 
@@ -627,6 +645,7 @@
     root.appendChild(trigger);
     document.body.appendChild(root);
 
+    // Fires the expanding CSS ripple ring animation on a given node
     const triggerRipple = (nodeId) => {
       const r = rippleEls[nodeId];
       if (!r) return;
@@ -635,6 +654,7 @@
       r.classList.add("is-firing");
     };
 
+    // Updates active node highlight and header/trigger labels
     const syncActiveUi = () => {
       Object.entries(nodeGroups).forEach(([id, g]) => {
         g.classList.toggle("is-active", id === activeNodeId);
@@ -646,6 +666,7 @@
       ringBadgeEl.textContent = active.ring;
     };
 
+    // Draws the dashed route preview line and hop path when hovering/focusing a node
     const showRoutePreview = (targetId) => {
       if (isAnimating) return;
       const target = NODE_MAP[targetId];
@@ -667,6 +688,7 @@
       ringBadgeEl.textContent = target.ring;
     };
 
+    // Clears the route preview line and restores default footer instructions
     const clearRoutePreview = () => {
       if (isAnimating) return;
       previewPath.classList.remove("is-visible");
@@ -675,6 +697,7 @@
       ringBadgeEl.textContent = NODE_MAP[activeNodeId].ring;
     };
 
+    // Saves arrival state, then either smooth-scrolls (if on homepage) or navigates to the target page
     const executeNavigation = (targetNode) => {
       try {
         sessionStorage.setItem(STORAGE_ACTIVE, targetNode.id);
@@ -728,6 +751,7 @@
       window.location.href = dest;
     };
 
+    // Animates the glowing orb and trail along the shortest path, then calls `executeNavigation`
     const travelToNode = (targetId) => {
       const targetNode = NODE_MAP[targetId];
       if (!targetNode || isAnimating) return;
@@ -814,6 +838,7 @@
       activeRaf = requestAnimationFrame(tick);
     };
 
+    // Opens or closes the hex navigation panel (cancelling any in-flight animation on close)
     const setOpen = (open) => {
       if (open) {
         panel.hidden = false;
@@ -911,6 +936,7 @@
     syncActiveUi();
   };
 
+  // Initialize once the DOM is ready
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initHexNav);
   } else {

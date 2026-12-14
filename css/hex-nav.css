@@ -1,5 +1,10 @@
-/* Techisland — Floating Concentric Hexagon Navigation (Test Bubble) */
+/* ==========================================================================
+   Techisland — Floating Concentric Hexagon Navigation
+   Styles the bottom-right floating trigger pill and the expandable SVG
+   hexagonal site-map panel with animated route previews and node ripples.
+   ========================================================================== */
 
+/* Fixed bottom-right container; pointer-events disabled except on interactive children */
 .ti-hex-root {
   position: fixed;
   right: 22px;
@@ -13,7 +18,7 @@
   box-sizing: border-box;
 }
 
-/* Floating bottom-right trigger bubble */
+/* Floating bottom-right trigger bubble; hides smoothly when panel is open */
 .ti-hex-trigger {
   pointer-events: auto;
   position: relative;
@@ -107,7 +112,7 @@
   transform: scale(0.9);
 }
 
-/* Expandable Hex Navigator Panel */
+/* Expandable Hex Navigator Panel — scales up from bottom-right when .is-open is set */
 .ti-hex-panel {
   pointer-events: none;
   position: absolute;
@@ -139,7 +144,7 @@
   transform: translateY(0) scale(1);
 }
 
-/* Panel Header */
+/* Panel Header — shows current page title and close button */
 .ti-hex-head {
   display: flex;
   align-items: center;
@@ -203,7 +208,7 @@
   outline-offset: 2px;
 }
 
-/* SVG Stage */
+/* SVG Stage — holds the concentric hexagon mesh, travel orb, and page nodes */
 .ti-hex-stage {
   position: relative;
   padding: 6px 10px 4px;
@@ -260,7 +265,7 @@
   opacity: 1;
 }
 
-/* Orb */
+/* Orb — glowing indicator that travels along the active route */
 .ti-hex-orb {
   opacity: 0;
   pointer-events: none;
@@ -270,7 +275,7 @@
   opacity: 1;
 }
 
-/* Intersection Nodes */
+/* Intersection Nodes — clickable waypoints on the hex rings and center hub */
 .ti-hex-node {
   cursor: pointer;
   outline: none;
@@ -434,6 +439,7 @@
   flex-shrink: 0;
 }
 
+/* Keyframe animations for the trigger pulse ring and node arrival ripple */
 @keyframes tiHexTriggerPulse {
   0% {
     opacity: 0.65;
@@ -462,6 +468,7 @@
   }
 }
 
+/* Mobile breakpoint (<= 520px): tuck trigger closer to corner and fit panel to viewport */
 @media (max-width: 520px) {
   .ti-hex-root {
     right: 12px;
@@ -484,6 +491,7 @@
   }
 }
 
+/* Accessibility: disable pulse animation and transitions when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   .ti-hex-trigger::after {
     animation: none;

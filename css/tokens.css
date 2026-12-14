@@ -1,6 +1,10 @@
-/* Techisland — Design Tokens & Base Typography */
+/* ==========================================================================
+   Techisland — Design Tokens & Base Typography
+   Defines global CSS variables (colors, fonts, spacing, shadows), resets
+   browser defaults, and sets base styles for text, links, buttons, and layout.
+   ========================================================================== */
 :root {
-  /* Colors */
+  /* Brand & surface color palette */
   --ink: #213d34;
   --forest: #173b32;
   --deep: #102b24;
@@ -12,13 +16,13 @@
   --line: #dfe5db;
   --footer-bg: #0a2922;
 
-  /* Typography */
+  /* Font families used across headings, body text, and code/technical labels */
   --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --sans: var(--font-primary);
   --serif: var(--font-primary);
   --monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-  /* Layout & Elevations */
+  /* Container max-width, corner roundness, and drop shadows */
   --max: 1260px;
   --radius: 3px;
   --radius-md: 6px;
@@ -27,7 +31,7 @@
   --shadow-sm: 0 4px 18px rgba(17, 45, 33, 0.08);
 }
 
-/* Global Reset */
+/* Global Reset — makes sizing predictable and sets smooth scrolling */
 *,
 *::before,
 *::after {
@@ -50,15 +54,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Highlight color when a user selects text on the page */
 ::selection {
   background: var(--lime);
   color: var(--deep);
 }
 
+/* Prevent background page scrolling while a modal dialog is open */
 body.dialog-open {
   overflow: hidden;
 }
 
+/* Form controls inherit page font and remove mobile tap flash */
 button,
 input,
 select,
@@ -68,22 +75,26 @@ textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Remove default button border and show pointer cursor */
 button {
   cursor: pointer;
   border: 0;
   color: inherit;
 }
 
+/* Disable double-tap-to-zoom delay on interactive controls for touchscreens */
 button,
 a {
   touch-action: manipulation;
 }
 
+/* Links inherit surrounding text color and remove default underlines */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Keyboard accessibility: visible focus ring when tabbing to interactive elements */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
@@ -95,6 +106,7 @@ textarea:focus-visible,
   outline-offset: 4px;
 }
 
+/* Lighter green focus ring on dark-background sections so it stays easy to see */
 .site-footer a:focus-visible,
 .site-footer button:focus-visible,
 .button-forest:focus-visible,
@@ -103,13 +115,14 @@ textarea:focus-visible,
   outline-color: #a8df8e;
 }
 
+/* Prevent images from overflowing their container and keep natural aspect ratio */
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* Headings & Text */
+/* Headings & Text — consistent spacing, weight, and letter-spacing */
 h1,
 h2,
 h3,
@@ -145,24 +158,27 @@ em {
   font-weight: inherit;
 }
 
-/* Core Utilities */
+/* Core Utilities — centered page container, inline SVG icons, and base buttons */
 .wrap {
   width: min(var(--max), calc(100% - 112px));
   margin-inline: auto;
 }
 
+/* Tablet breakpoint (<= 900px): reduce side padding on the page container */
 @media (max-width: 900px) {
   .wrap {
     width: min(var(--max), calc(100% - 48px));
   }
 }
 
+/* Mobile breakpoint (<= 600px): tighten side padding further on small screens */
 @media (max-width: 600px) {
   .wrap {
     width: min(var(--max), calc(100% - 32px));
   }
 }
 
+/* Inline SVG icon helper: sizes icons to match surrounding text */
 .icon {
   width: 1em;
   height: 1em;
@@ -171,6 +187,7 @@ em {
   fill: currentColor;
 }
 
+/* Base button layout and smooth hover/press transitions */
 .button {
   display: inline-flex;
   align-items: center;
@@ -183,6 +200,7 @@ em {
   transition: background-color 0.2s, opacity 0.2s, transform 0.15s;
 }
 
+/* Primary dark-green ("forest") button variant and hover state */
 .button-forest {
   background: var(--forest);
   color: var(--white);
