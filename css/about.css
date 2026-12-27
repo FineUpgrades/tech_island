@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Techisland — About Us & Showroom Page Stylesheet
+   Matches the shared tokens, hero, card, and contact-band theme used across
+   Smart Spaces, Products, and Special Solutions.
+   ========================================================================== */
+
+/* Global box sizing so padding and borders stay inside declared widths */
+* {
+  box-sizing: border-box;
+}
+
+/* Base document font family */
+html {
+  font-family: var(--font-primary);
+}
+
+/* Base page background, ink color, and smooth text rendering */
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form controls and buttons inherit the main font */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Standard 1260px centered page container matching all subpages */
+.wrap {
+  width: min(var(--max, 1260px), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* Dark forest hero banner matching Smart Spaces and Special Solutions */
+.catalog-hero {
+  background: linear-gradient(135deg, var(--deep) 0%, var(--forest) 100%);
+  padding: 42px 0 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-hero .eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin: 0 0 8px;
+}
+
+.catalog-hero h1 {
+  font-family: var(--font-primary);
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  max-width: 780px;
+  margin: 14px 0 18px;
+  color: var(--white);
+}
+
+.catalog-hero h1 em {
+  color: var(--lime);
+  font-style: italic;
+}
+
+.catalog-hero p:not(.eyebrow) {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 650px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* Mission & Vision two-column section */
+.about-mission-vision {
+  padding: 44px 0 12px;
+}
+
+.mv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.mv-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 6px);
+  padding: 28px;
+}
+
+.mv-card h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.mv-card p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+.mv-card p.about-eyebrow {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+/* Studio philosophy and five core solution pillars section */
+.about-story {
+  padding: 36px 0 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.about-story-copy {
+  max-width: 780px;
+}
+
+.about-eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 10px;
+}
+
+.about-story-copy h2,
+.about-pillars-head h2,
+.showroom-copy h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.about-story-copy p,
+.showroom-copy p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.about-story-copy p strong,
+.showroom-copy p strong {
+  color: var(--ink);
+}
+
+/* Five Core Solution Pillars responsive grid */
+.about-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.principle-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 6px);
+  padding: 20px;
+}
+
+.principle-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.principle-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.principle-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Team Testament & Company Culture Section */
+.about-culture {
+  padding: 16px 0 48px;
+}
+
+.culture-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.testament-card {
+  background: var(--forest);
+  color: var(--white);
+  border-radius: var(--radius-lg, 12px);
+  padding: 32px 36px;
+}
+
+.testament-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.testament-card .about-eyebrow {
+  color: var(--lime);
+  margin-bottom: 8px;
+}
+
+.testament-card h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  margin: 0 0 14px;
+}
+
+.testament-quote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--lime);
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.testament-author {
+  padding-top: 14px;
+  border-top: 1px solid rgba(212, 229, 174, 0.22);
+}
+
+.testament-author strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.testament-author span {
+  display: block;
+  font-size: 12px;
+  color: var(--lime);
+}
+
+/* Banilad Town Center Showroom & Interactive Map Section */
+.about-showroom {
+  padding: 20px 0 56px;
+}
+
+.showroom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: 28px;
+  align-items: stretch;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 12px);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.showroom-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.showroom-address-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 6px);
+  padding: 16px 18px;
+  margin: 6px 0 20px;
+}
+
+.showroom-address-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.showroom-address-box address {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.showroom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.showroom-map-wrap {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--radius-md, 6px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #e7eee6;
+}
+
+.showroom-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Four-pillar navigation section linking to core site areas */
+.about-pillars {
+  padding: 8px 0 56px;
+}
+
+.about-pillars-head {
+  margin-bottom: 22px;
+}
+.about-pillars-head p.about-eyebrow {
+  font-size: 15px;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 6px);
+  padding: 22px;
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pillar-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.pillar-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.pillar-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* Centered social & consultation CTA band matching Smart Spaces & Products */
+.about-connect {
+  background: #eaf1e7;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.about-connect .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-connect .about-eyebrow {
+  margin-bottom: 8px;
+}
+
+.about-connect h2 {
+  font-family: var(--font-primary);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+  margin: 0 0 12px;
+}
+
+.about-connect p {
+  font-size: 15px;
+  color: #526757;
+  max-width: 660px;
+  line-height: 1.65;
+  margin: 0 auto 24px;
+}
+
+.about-connect-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.connect-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  padding: 14px 26px;
+  border-radius: var(--radius-md, 6px);
+  background: var(--forest);
+  color: var(--white);
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.connect-primary:hover {
+  background: #255848;
+  transform: translateY(-1px);
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md, 6px);
+  border: 1px solid #c5d6c3;
+  background: var(--white);
+  color: var(--forest);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.social-pill:hover {
+  border-color: var(--forest);
+  background: #f5f9f3;
+  transform: translateY(-1px);
+}
+
+.social-pill svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Responsive tablet layout */
+@media (max-width: 960px) {
+  .mv-grid,
+  .showroom-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .testament-card {
+    padding: 24px;
+  }
+
+  .showroom-map-wrap {
+    min-height: 320px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive mobile layout */
+@media (max-width: 620px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .showroom-grid {
+    padding: 20px;
+  }
+
+  .testament-card {
+    padding: 22px;
+  }
+
+  .showroom-map-wrap {
+    min-height: 270px;
+  }
+
+  .about-principles,
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-hero {
+    padding: 32px 0 28px;
+  }
+}
